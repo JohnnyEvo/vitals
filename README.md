@@ -8,8 +8,20 @@ Application mobile Vue 3 + Vite avec Capacitor.
 # Installer les dépendances
 npm install
 
+# Configurer les variables d'environnement
+cp .env.example .env
+
 # Démarrer le serveur de développement
 npm run dev
+
+# Démarrer le frontend + API mock en parallèle (recommandé)
+npm run dev:full
+
+# OU séparer front et API dans 2 terminaux
+# Terminal 1
+npm run dev
+# Terminal 2
+npm run api
 
 # Build pour la production
 npm run build
@@ -41,6 +53,24 @@ npm run lint
 npm run format
 ```
 
+## 🌐 API Mock
+
+Le projet inclut une API mock basée sur json-server pour le développement.
+
+```bash
+# Lancer l'API seule
+npm run api
+
+# Lancer avec auto-reload
+npm run api:watch
+```
+
+**URL** : `http://localhost:3001`
+
+**Endpoints** : `/api/users`, `/api/vitals`, `/api/measurements`, `/api/notifications`
+
+Voir [docs/API.md](docs/API.md) pour la documentation complète.
+
 ## 📚 Documentation
 
 Consultez le dossier `docs/` pour la documentation complète :
@@ -48,6 +78,7 @@ Consultez le dossier `docs/` pour la documentation complète :
 - **[Index de la documentation](docs/README.md)** - Vue d'ensemble de toute la documentation
 - **[Guide de Développement](docs/DEVELOPMENT.md)** - Workflow, standards et bonnes pratiques
 - **[Guide de Test](docs/TESTING.md)** - Tests avec Vitest et Testing Library
+- **[API Mock](docs/API.md)** - Documentation de l'API de développement (json-server)
 
 ## 📁 Structure du projet
 

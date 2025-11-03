@@ -1,0 +1,118 @@
+{
+    "users": [
+        {
+            "id": 1,
+            "name": "John Doe",
+            "email": "john.doe@example.com",
+            "age": 30,
+            "role": "admin",
+            "createdAt": "2024-01-15T10:00:00.000Z"
+        },
+        {
+            "id": 2,
+            "name": "Jane Smith",
+            "email": "jane.smith@example.com",
+            "age": 25,
+            "role": "user",
+            "createdAt": "2024-01-20T14:30:00.000Z"
+        },
+        {
+            "id": 3,
+            "name": "Bob Wilson",
+            "email": "bob.wilson@example.com",
+            "age": 35,
+            "role": "user",
+            "createdAt": "2024-02-01T09:15:00.000Z"
+        }
+    ],
+    "vitals": [
+        {
+            "id": 1,
+            "userId": 1,
+            "heartRate": 72,
+            "bloodPressure": {
+                "systolic": 120,
+                "diastolic": 80
+            },
+            "temperature": 36.5,
+            "weight": 75.5,
+            "height": 180,
+            "timestamp": "2024-11-03T08:00:00.000Z"
+        },
+        {
+            "id": 2,
+            "userId": 1,
+            "heartRate": 68,
+            "bloodPressure": {
+                "systolic": 118,
+                "diastolic": 78
+            },
+            "temperature": 36.6,
+            "weight": 75.3,
+            "height": 180,
+            "timestamp": "2024-11-03T14:00:00.000Z"
+        },
+        {
+            "id": 3,
+            "userId": 2,
+            "heartRate": 75,
+            "bloodPressure": {
+                "systolic": 115,
+                "diastolic": 75
+            },
+            "temperature": 36.4,
+            "weight": 62.0,
+            "height": 165,
+            "timestamp": "2024-11-03T09:30:00.000Z"
+        }
+    ],
+    "measurements": [
+        {
+            "id": 1,
+            "userId": 1,
+            "type": "glucose",
+            "value": 95,
+            "unit": "mg/dL",
+            "timestamp": "2024-11-03T07:00:00.000Z",
+            "notes": "Fasting glucose"
+        },
+        {
+            "id": 2,
+            "userId": 1,
+            "type": "steps",
+            "value": 8500,
+            "unit": "steps",
+            "timestamp": "2024-11-02T23:59:00.000Z",
+            "notes": "Daily steps"
+        },
+        {
+            "id": 3,
+            "userId": 2,
+            "type": "sleep",
+            "value": 7.5,
+            "unit": "hours",
+            "timestamp": "2024-11-03T07:00:00.000Z",
+            "notes": "Good quality sleep"
+        }
+    ],
+    "notifications": [
+        {
+            "id": 1,
+            "userId": 1,
+            "title": "Rendez-vous médical",
+            "message": "N'oubliez pas votre rendez-vous demain à 14h",
+            "type": "reminder",
+            "read": false,
+            "createdAt": "2024-11-03T10:00:00.000Z"
+        },
+        {
+            "id": 2,
+            "userId": 1,
+            "title": "Objectif atteint !",
+            "message": "Bravo ! Vous avez atteint votre objectif de 10000 pas",
+            "type": "achievement",
+            "read": true,
+            "createdAt": "2024-11-02T22:00:00.000Z"
+        }
+    ]
+}

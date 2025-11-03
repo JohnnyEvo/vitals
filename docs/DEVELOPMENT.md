@@ -19,6 +19,10 @@ cd vitals
 # Installer les dépendances
 npm install
 
+# Configurer les variables d'environnement
+cp .env.example .env
+# Éditez .env si nécessaire
+
 # Lancer le serveur de développement
 npm run dev
 ```
@@ -193,17 +197,36 @@ npm run test:coverage
 
 ### Variables d'environnement
 
-Créez un fichier `.env.local` à partir de `.env.example` :
+Le projet utilise des variables d'environnement pour la configuration.
 
+**Fichiers** :
+- `.env.example` : Template avec toutes les variables disponibles (versionné)
+- `.env` : Vos variables locales (ignoré par git)
+- `.env.local` : Override pour variables spécifiques (ignoré par git)
+
+**Configuration initiale** :
 ```bash
-cp .env.example .env.local
+cp .env.example .env
 ```
 
-Variables disponibles :
-- `VITE_API_URL` : URL de l'API
-- `VITE_APP_NAME` : Nom de l'application
-- `VITE_APP_VERSION` : Version
-- `VITE_ENABLE_ANALYTICS` : Activer analytics
+**Variables disponibles** :
+
+#### Application
+- `VITE_APP_NAME` : Nom de l'application (défaut: "Vitals")
+- `VITE_APP_VERSION` : Version de l'application (défaut: "0.0.0")
+
+#### API
+- `VITE_API_URL` : URL de l'API backend (défaut: "http://localhost:3001/api")
+
+#### Features
+- `VITE_ENABLE_ANALYTICS` : Activer les analytics (true/false)
+- `VITE_ENABLE_DEBUG` : Mode debug (true/false)
+
+#### JSON Server (API Mock)
+- `JSON_SERVER_PORT` : Port du serveur mock (défaut: 3001)
+- `API_DELAY` : Délai artificiel en ms pour simuler latence (optionnel)
+
+**Note** : Les variables préfixées par `VITE_` sont accessibles dans le code frontend via `import.meta.env.VITE_*`
 
 ### TypeScript
 

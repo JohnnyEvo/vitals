@@ -21,6 +21,14 @@ Documentation complète sur les tests avec Vitest et Testing Library :
 - Bonnes pratiques
 - Exemples de code
 
+### [API Mock](API.md)
+Documentation de l'API de développement avec json-server :
+- Démarrage et configuration
+- Endpoints disponibles
+- Fonctionnalités (pagination, filtres, tri)
+- Structure des données
+- Exemples d'utilisation
+
 ## 🔗 Liens utiles
 
 ### Frameworks et outils
