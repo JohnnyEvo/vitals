@@ -1,16 +1,29 @@
 import { defineStore } from 'pinia'
 import { useLocalStorage } from '@vueuse/core'
 
-export const useStorageStore = defineStore('storage', () => {
-  const data = useLocalStorage<Record<string, any>>('vitals-data', {})
+export interface StorageData {
+  patients?: unknown
+  [key: string]: unknown
+}
 
-  const setData = (key: string, value: any) => {
+export const useStorageStore = defineStore('storage', () => {
+  const data = useLocalStorage<StorageData>('vitals-data', {})
+
+  const setData = <T>(key: string, value: T): void => {
     data.value[key] = value
   }
 
-  const getData = (key: string) => {
-    return data.value[key]
+  const getData = <T>(key: string): T | undefined => {
+    return data.value[key] as T | undefined
   }
 
-  return { setData, getData }
+  const clearData = (key: string): void => {
+    delete data.value[key]
+  }
+
+  const clearAllData = (): void => {
+    data.value = {}
+  }
+
+  return { setData, getData, clearData, clearAllData }
 })

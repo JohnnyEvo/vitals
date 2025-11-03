@@ -16,7 +16,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div role="main">
+  <div>
     <h1 class="text-2xl mb-4">{{ t('patients.list.title') }}</h1>
     <div :aria-busy="loadingPatients" aria-live="polite" aria-atomic="true">
       <template v-if="loadingPatients">

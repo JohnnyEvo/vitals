@@ -9,16 +9,17 @@ const usePatients = () => {
   const { t } = useI18n()
   const { show: showToast } = useToastable()
 
-  const patients = ref<Patient[]>(storageStore.getData('patients') || [])
+  const patients = ref<Patient[]>(storageStore.getData<Patient[]>('patients') || [])
   const loading = ref(false)
 
   const load = async () => {
     loading.value = true
     try {
       const patientsData = await getPatientsProcedure()
-      storageStore.setData('patients', patientsData)
+      storageStore.setData<Patient[]>('patients', patientsData)
       patients.value = patientsData
     } catch (error) {
+      console.error('Error loading patients:', error)
       showToast(t('errors.loadingPatients'), 'error')
     } finally {
       loading.value = false
@@ -26,7 +27,7 @@ const usePatients = () => {
   }
 
   const get = async () => {
-    const patientsData = storageStore.getData('patients')
+    const patientsData = storageStore.getData<Patient[]>('patients')
 
     if (patientsData) {
       patients.value = patientsData

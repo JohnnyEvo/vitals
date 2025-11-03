@@ -2,6 +2,7 @@ import { render, waitFor } from '@testing-library/vue'
 import ListPatients from '../../../src/components/Patients/ListPatients.vue'
 import { createPinia } from 'pinia'
 import { i18n } from '../../../src/plugins/i18n'
+import { router } from '../../../src/plugins/router'
 import { vi } from 'vitest'
 import { ref } from 'vue'
 
@@ -30,7 +31,7 @@ describe('ListPatients', () => {
   it('should render the title', () => {
     const { getByRole } = render(ListPatients, {
       global: {
-        plugins: [createPinia(), i18n],
+        plugins: [createPinia(), i18n, router],
       },
     })
     expect(getByRole('heading', { name: 'Liste des patients' })).toBeInTheDocument()
@@ -42,7 +43,7 @@ describe('ListPatients', () => {
 
     const { getByText } = render(ListPatients, {
       global: {
-        plugins: [createPinia(), i18n],
+        plugins: [createPinia(), i18n, router],
       },
     })
     expect(getByText('Chargement des patients...')).toBeInTheDocument()
@@ -53,7 +54,7 @@ describe('ListPatients', () => {
 
     const { getByText } = render(ListPatients, {
       global: {
-        plugins: [createPinia(), i18n],
+        plugins: [createPinia(), i18n, router],
       },
     })
 
@@ -65,7 +66,7 @@ describe('ListPatients', () => {
   it('should render the list of patients', async () => {
     const { getByText } = render(ListPatients, {
       global: {
-        plugins: [createPinia(), i18n],
+        plugins: [createPinia(), i18n, router],
       },
     })
 

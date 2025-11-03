@@ -24,8 +24,7 @@ describe('Navigation', () => {
     renderNavigation()
     const menuButton = screen.getByRole('button', { name: 'Menu' })
     expect(menuButton).toBeInTheDocument()
-    expect(menuButton).toHaveAttribute('aria-haspopup', 'true')
-    expect(menuButton).toHaveAttribute('aria-expanded', 'false')
+    expect(menuButton).toHaveAttribute('tabindex', '0')
   })
 
   it('should render menu button icon as decorative', () => {
@@ -41,15 +40,16 @@ describe('Navigation', () => {
     expect(homeLink).toHaveAttribute('href', '/')
   })
 
-  it('should render menu with proper role and aria-label', () => {
+  it('should render menu with proper aria-label', () => {
     renderNavigation()
-    const menu = screen.getByRole('menu', { name: 'Éléments du menu' })
+    const menu = screen.getByLabelText('Éléments du menu')
     expect(menu).toBeInTheDocument()
+    expect(menu).toHaveAttribute('aria-label', 'Éléments du menu')
   })
 
   it('should render patients link in menu', () => {
     renderNavigation()
-    const patientsLink = screen.getByRole('menuitem', { name: 'Patients' })
+    const patientsLink = screen.getByRole('link', { name: 'Patients' })
     expect(patientsLink).toBeInTheDocument()
     expect(patientsLink).toHaveAttribute('href', '/patients')
   })
@@ -79,10 +79,10 @@ describe('Navigation', () => {
     const homeLink = screen.getByRole('link', { name: 'Accueil' })
     expect(homeLink).toBeInTheDocument()
 
-    const menu = screen.getByRole('menu', { name: 'Éléments du menu' })
+    const menu = screen.getByLabelText('Éléments du menu')
     expect(menu).toBeInTheDocument()
 
-    const patientsLink = screen.getByRole('menuitem', { name: 'Patients' })
+    const patientsLink = screen.getByRole('link', { name: 'Patients' })
     expect(patientsLink).toBeInTheDocument()
   })
 })

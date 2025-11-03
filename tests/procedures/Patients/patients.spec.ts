@@ -1,13 +1,17 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import getPatients from '../../../src/procedures/Patients/patients'
+import getPatients, { ApiError } from '../../../src/procedures/Patients/patients'
 
 describe('Patients', () => {
+  const originalEnv = import.meta.env.VITE_API_URL
+
   beforeEach(() => {
     global.fetch = vi.fn()
+    import.meta.env.VITE_API_URL = 'http://localhost:3001/api'
   })
 
   afterEach(() => {
     vi.restoreAllMocks()
+    import.meta.env.VITE_API_URL = originalEnv
   })
 
   it('should fetch patients', async () => {
@@ -40,12 +44,65 @@ describe('Patients', () => {
     expect(patients).toBeDefined()
     expect(patients).toEqual(mockPatients)
     expect(global.fetch).toHaveBeenCalledTimes(1)
-    expect(global.fetch).toHaveBeenCalledWith(expect.stringContaining('/patients'))
+    expect(global.fetch).toHaveBeenCalledWith(
+      expect.stringContaining('/patients'),
+      expect.objectContaining({
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      })
+    )
   })
 
-  it('should handle fetch errors', async () => {
-    ;(global.fetch as any).mockRejectedValueOnce(new Error('Network error'))
+  it('should throw error when VITE_API_URL is not defined', async () => {
+    import.meta.env.VITE_API_URL = ''
 
-    await expect(getPatients()).rejects.toThrow('Network error')
+    await expect(getPatients()).rejects.toThrow('VITE_API_URL environment variable is not defined')
+  })
+
+  it('should handle HTTP errors (response not ok)', async () => {
+    ;(global.fetch as any).mockResolvedValueOnce({
+      ok: false,
+      status: 404,
+      statusText: 'Not Found',
+    })
+
+    try {
+      await getPatients()
+      expect.fail('Should have thrown an error')
+    } catch (error) {
+      expect(error).toBeInstanceOf(ApiError)
+      expect((error as Error).message).toContain('Failed to fetch patients')
+    }
+  })
+
+  it('should handle network errors', async () => {
+    ;(global.fetch as any).mockRejectedValueOnce(new TypeError('Network error'))
+
+    await expect(getPatients()).rejects.toThrow('Network error: Unable to connect to the server')
+  })
+
+  it('should handle timeout errors', async () => {
+    const timeoutError = new DOMException('Timeout', 'TimeoutError')
+    ;(global.fetch as any).mockRejectedValueOnce(timeoutError)
+
+    await expect(getPatients()).rejects.toThrow(
+      'Request timeout: The server took too long to respond'
+    )
+  })
+
+  it('should rethrow ApiError without modification', async () => {
+    const apiError = new ApiError('Custom API Error', 500, 'Internal Server Error')
+    ;(global.fetch as any).mockRejectedValueOnce(apiError)
+
+    await expect(getPatients()).rejects.toThrow(apiError)
+  })
+
+  it('should rethrow unknown errors', async () => {
+    const unknownError = new Error('Unknown error')
+    ;(global.fetch as any).mockRejectedValueOnce(unknownError)
+
+    await expect(getPatients()).rejects.toThrow(unknownError)
   })
 })

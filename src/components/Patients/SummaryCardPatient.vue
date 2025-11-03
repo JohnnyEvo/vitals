@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import { RouterLink } from 'vue-router'
 import type { Patient } from '../../procedures/Patients/patients'
 
 const { t } = useI18n()
@@ -17,14 +18,15 @@ const props = defineProps<{
       </header>
       <p>{{ patient.email }}</p>
       <div class="justify-end card-actions">
-        <button
+        <RouterLink
+          :to="`/patients/${patient.id}`"
           class="btn btn-primary"
-          :title="
+          :aria-label="
             t('patients.summary.viewPatient', { name: `${patient.firstName} ${patient.lastName}` })
           "
         >
           {{ t('patients.summary.view') }}
-        </button>
+        </RouterLink>
       </div>
     </div>
   </article>

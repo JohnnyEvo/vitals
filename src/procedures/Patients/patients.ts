@@ -15,9 +15,58 @@ export type Patient = {
   createdAt: string
 }
 
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    public status: number,
+    public statusText: string
+  ) {
+    super(message)
+    this.name = 'ApiError'
+  }
+}
+
 const getPatients = async (): Promise<Patient[]> => {
-  const response = await fetch(`${import.meta.env.VITE_API_URL}/patients`)
-  return response.json()
+  const apiUrl = import.meta.env.VITE_API_URL
+
+  if (!apiUrl) {
+    throw new Error('VITE_API_URL environment variable is not defined')
+  }
+
+  try {
+    const response = await fetch(`${apiUrl}/patients`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      signal: AbortSignal.timeout(10000),
+    })
+
+    if (!response.ok) {
+      throw new ApiError(
+        `Failed to fetch patients: ${response.statusText}`,
+        response.status,
+        response.statusText
+      )
+    }
+
+    const data = await response.json()
+    return data as Patient[]
+  } catch (error) {
+    if (error instanceof ApiError) {
+      throw error
+    }
+
+    if (error instanceof TypeError) {
+      throw new Error('Network error: Unable to connect to the server')
+    }
+
+    if (error instanceof DOMException && error.name === 'TimeoutError') {
+      throw new Error('Request timeout: The server took too long to respond')
+    }
+
+    throw error
+  }
 }
 
 export default getPatients
