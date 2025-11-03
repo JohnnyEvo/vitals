@@ -1,0 +1,77 @@
+import { render, waitFor } from '@testing-library/vue'
+import ListPatients from '../../../src/components/Patients/ListPatients.vue'
+import { createPinia } from 'pinia'
+import { i18n } from '../../../src/plugins/i18n'
+import { vi } from 'vitest'
+import { ref } from 'vue'
+
+const mockPatients = [
+  { id: 1, firstName: 'John', lastName: 'Doe', email: 'john.doe@example.com' },
+  { id: 2, firstName: 'Jane', lastName: 'Smith', email: 'jane.smith@example.com' },
+]
+
+const mockGet = vi.fn()
+const mockLoading = ref(false)
+
+vi.mock('../../../src/composables/usePatients', () => ({
+  default: () => ({
+    get: mockGet,
+    loading: mockLoading,
+  }),
+}))
+
+describe('ListPatients', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    mockLoading.value = false
+    mockGet.mockResolvedValue(mockPatients)
+  })
+
+  it('should render the title', () => {
+    const { getByRole } = render(ListPatients, {
+      global: {
+        plugins: [createPinia(), i18n],
+      },
+    })
+    expect(getByRole('heading', { name: 'Liste des patients' })).toBeInTheDocument()
+  })
+
+  it('should render the loading message', () => {
+    mockLoading.value = true
+    mockGet.mockImplementation(() => new Promise(() => {}))
+
+    const { getByText } = render(ListPatients, {
+      global: {
+        plugins: [createPinia(), i18n],
+      },
+    })
+    expect(getByText('Chargement des patients...')).toBeInTheDocument()
+  })
+
+  it('should render the empty message', async () => {
+    mockGet.mockResolvedValue([])
+
+    const { getByText } = render(ListPatients, {
+      global: {
+        plugins: [createPinia(), i18n],
+      },
+    })
+
+    await waitFor(() => {
+      expect(getByText('Aucun patient trouvé')).toBeInTheDocument()
+    })
+  })
+
+  it('should render the list of patients', async () => {
+    const { getByText } = render(ListPatients, {
+      global: {
+        plugins: [createPinia(), i18n],
+      },
+    })
+
+    await waitFor(() => {
+      expect(getByText('John Doe')).toBeInTheDocument()
+      expect(getByText('Jane Smith')).toBeInTheDocument()
+    })
+  })
+})

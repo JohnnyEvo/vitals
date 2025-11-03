@@ -1,0 +1,43 @@
+import getPatientsProcedure, { type Patient } from '../procedures/Patients/patients'
+import { useStorageStore } from '../stores/storageStore'
+import { ref } from 'vue'
+import { useToastable } from './useToastable'
+import { useI18n } from 'vue-i18n'
+
+const usePatients = () => {
+  const storageStore = useStorageStore()
+  const { t } = useI18n()
+  const { show: showToast } = useToastable()
+
+  const patients = ref<Patient[]>(storageStore.getData('patients') || [])
+  const loading = ref(false)
+
+  const load = async () => {
+    loading.value = true
+    try {
+      const patientsData = await getPatientsProcedure()
+      storageStore.setData('patients', patientsData)
+      patients.value = patientsData
+    } catch (error) {
+      showToast(t('errors.loadingPatients'), 'error')
+    } finally {
+      loading.value = false
+    }
+  }
+
+  const get = async () => {
+    const patientsData = storageStore.getData('patients')
+
+    if (patientsData) {
+      patients.value = patientsData
+    } else {
+      await load()
+    }
+
+    return patients.value
+  }
+
+  return { load, get, loading }
+}
+
+export default usePatients
