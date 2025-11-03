@@ -1,118 +1,295 @@
 {
-    "users": [
+    "patients": [
         {
             "id": 1,
-            "name": "John Doe",
-            "email": "john.doe@example.com",
-            "age": 30,
-            "role": "admin",
-            "createdAt": "2024-01-15T10:00:00.000Z"
+            "firstName": "Jean",
+            "lastName": "Dupont",
+            "dateOfBirth": "1965-03-15",
+            "gender": "M",
+            "email": "jean.dupont@email.com",
+            "phone": "06 12 34 56 78",
+            "address": "12 rue de la Santé, 75013 Paris",
+            "bloodType": "A+",
+            "allergies": [
+                "Pénicilline"
+            ],
+            "medicalHistory": "Hypertension, Diabète type 2",
+            "doctor": "Dr. Martin",
+            "lastVisit": "2024-10-28T14:30:00.000Z",
+            "createdAt": "2023-01-10T09:00:00.000Z"
         },
         {
             "id": 2,
-            "name": "Jane Smith",
-            "email": "jane.smith@example.com",
-            "age": 25,
-            "role": "user",
-            "createdAt": "2024-01-20T14:30:00.000Z"
+            "firstName": "Marie",
+            "lastName": "Leblanc",
+            "dateOfBirth": "1978-07-22",
+            "gender": "F",
+            "email": "marie.leblanc@email.com",
+            "phone": "06 23 45 67 89",
+            "address": "45 avenue des Champs, 69001 Lyon",
+            "bloodType": "O-",
+            "allergies": [],
+            "medicalHistory": "Asthme léger",
+            "doctor": "Dr. Bernard",
+            "lastVisit": "2024-11-01T10:15:00.000Z",
+            "createdAt": "2023-02-15T11:30:00.000Z"
         },
         {
             "id": 3,
-            "name": "Bob Wilson",
-            "email": "bob.wilson@example.com",
-            "age": 35,
-            "role": "user",
-            "createdAt": "2024-02-01T09:15:00.000Z"
-        }
-    ],
-    "vitals": [
-        {
-            "id": 1,
-            "userId": 1,
-            "heartRate": 72,
-            "bloodPressure": {
-                "systolic": 120,
-                "diastolic": 80
-            },
-            "temperature": 36.5,
-            "weight": 75.5,
-            "height": 180,
-            "timestamp": "2024-11-03T08:00:00.000Z"
+            "firstName": "Pierre",
+            "lastName": "Martin",
+            "dateOfBirth": "1990-11-08",
+            "gender": "M",
+            "email": "pierre.martin@email.com",
+            "phone": "06 34 56 78 90",
+            "address": "8 boulevard Victor Hugo, 33000 Bordeaux",
+            "bloodType": "B+",
+            "allergies": [
+                "Lactose"
+            ],
+            "medicalHistory": "Aucun antécédent majeur",
+            "doctor": "Dr. Martin",
+            "lastVisit": "2024-10-25T16:00:00.000Z",
+            "createdAt": "2023-03-20T14:00:00.000Z"
         },
         {
-            "id": 2,
-            "userId": 1,
-            "heartRate": 68,
-            "bloodPressure": {
-                "systolic": 118,
-                "diastolic": 78
-            },
-            "temperature": 36.6,
-            "weight": 75.3,
-            "height": 180,
-            "timestamp": "2024-11-03T14:00:00.000Z"
+            "id": 4,
+            "firstName": "Sophie",
+            "lastName": "Dubois",
+            "dateOfBirth": "1955-05-30",
+            "gender": "F",
+            "email": "sophie.dubois@email.com",
+            "phone": "06 45 67 89 01",
+            "address": "23 rue Gambetta, 59000 Lille",
+            "bloodType": "AB+",
+            "allergies": [
+                "Arachides",
+                "Fruits à coque"
+            ],
+            "medicalHistory": "Cholestérol, Arthrose",
+            "doctor": "Dr. Bernard",
+            "lastVisit": "2024-10-30T09:45:00.000Z",
+            "createdAt": "2023-01-25T10:15:00.000Z"
         },
         {
-            "id": 3,
-            "userId": 2,
-            "heartRate": 75,
-            "bloodPressure": {
-                "systolic": 115,
-                "diastolic": 75
-            },
-            "temperature": 36.4,
-            "weight": 62.0,
-            "height": 165,
-            "timestamp": "2024-11-03T09:30:00.000Z"
+            "id": 5,
+            "firstName": "Thomas",
+            "lastName": "Rousseau",
+            "dateOfBirth": "1982-12-12",
+            "gender": "M",
+            "email": "thomas.rousseau@email.com",
+            "phone": "06 56 78 90 12",
+            "address": "67 cours Lafayette, 13001 Marseille",
+            "bloodType": "A-",
+            "allergies": [],
+            "medicalHistory": "Opération appendicite 2010",
+            "doctor": "Dr. Martin",
+            "lastVisit": "2024-10-22T15:30:00.000Z",
+            "createdAt": "2023-04-05T13:20:00.000Z"
         }
     ],
     "measurements": [
         {
             "id": 1,
-            "userId": 1,
-            "type": "glucose",
-            "value": 95,
-            "unit": "mg/dL",
-            "timestamp": "2024-11-03T07:00:00.000Z",
-            "notes": "Fasting glucose"
+            "patientId": 1,
+            "type": "blood_pressure",
+            "systolic": 145,
+            "diastolic": 92,
+            "unit": "mmHg",
+            "notes": "Pression élevée, patient stressé",
+            "measuredBy": "Dr. Martin",
+            "timestamp": "2024-11-03T09:00:00.000Z"
         },
         {
             "id": 2,
-            "userId": 1,
-            "type": "steps",
-            "value": 8500,
-            "unit": "steps",
-            "timestamp": "2024-11-02T23:59:00.000Z",
-            "notes": "Daily steps"
+            "patientId": 1,
+            "type": "blood_pressure",
+            "systolic": 138,
+            "diastolic": 88,
+            "unit": "mmHg",
+            "notes": "Légère amélioration",
+            "measuredBy": "Infirmière Claire",
+            "timestamp": "2024-11-02T14:30:00.000Z"
         },
         {
             "id": 3,
-            "userId": 2,
-            "type": "sleep",
-            "value": 7.5,
-            "unit": "hours",
-            "timestamp": "2024-11-03T07:00:00.000Z",
-            "notes": "Good quality sleep"
+            "patientId": 1,
+            "type": "blood_pressure",
+            "systolic": 142,
+            "diastolic": 90,
+            "unit": "mmHg",
+            "notes": "Traitement à ajuster",
+            "measuredBy": "Dr. Martin",
+            "timestamp": "2024-11-01T10:15:00.000Z"
+        },
+        {
+            "id": 4,
+            "patientId": 1,
+            "type": "glucose",
+            "value": 126,
+            "unit": "mg/dL",
+            "notes": "À jeun",
+            "measuredBy": "Infirmière Claire",
+            "timestamp": "2024-11-03T08:00:00.000Z"
+        },
+        {
+            "id": 5,
+            "patientId": 1,
+            "type": "weight",
+            "value": 82.5,
+            "unit": "kg",
+            "notes": "",
+            "measuredBy": "Infirmière Claire",
+            "timestamp": "2024-11-03T09:00:00.000Z"
+        },
+        {
+            "id": 6,
+            "patientId": 2,
+            "type": "blood_pressure",
+            "systolic": 118,
+            "diastolic": 76,
+            "unit": "mmHg",
+            "notes": "Pression normale",
+            "measuredBy": "Dr. Bernard",
+            "timestamp": "2024-11-01T10:15:00.000Z"
+        },
+        {
+            "id": 7,
+            "patientId": 2,
+            "type": "blood_pressure",
+            "systolic": 120,
+            "diastolic": 78,
+            "unit": "mmHg",
+            "notes": "Pression stable",
+            "measuredBy": "Infirmière Sophie",
+            "timestamp": "2024-10-28T15:00:00.000Z"
+        },
+        {
+            "id": 8,
+            "patientId": 2,
+            "type": "weight",
+            "value": 65.2,
+            "unit": "kg",
+            "notes": "",
+            "measuredBy": "Infirmière Sophie",
+            "timestamp": "2024-11-01T10:10:00.000Z"
+        },
+        {
+            "id": 9,
+            "patientId": 3,
+            "type": "blood_pressure",
+            "systolic": 122,
+            "diastolic": 80,
+            "unit": "mmHg",
+            "notes": "Bonne santé générale",
+            "measuredBy": "Dr. Martin",
+            "timestamp": "2024-10-25T16:00:00.000Z"
+        },
+        {
+            "id": 10,
+            "patientId": 3,
+            "type": "weight",
+            "value": 78,
+            "unit": "kg",
+            "notes": "",
+            "measuredBy": "Infirmière Claire",
+            "timestamp": "2024-10-25T16:00:00.000Z"
+        },
+        {
+            "id": 11,
+            "patientId": 4,
+            "type": "blood_pressure",
+            "systolic": 150,
+            "diastolic": 95,
+            "unit": "mmHg",
+            "notes": "Hypertension à surveiller",
+            "measuredBy": "Dr. Bernard",
+            "timestamp": "2024-10-30T09:45:00.000Z"
+        },
+        {
+            "id": 12,
+            "patientId": 4,
+            "type": "blood_pressure",
+            "systolic": 148,
+            "diastolic": 93,
+            "unit": "mmHg",
+            "notes": "Contrôle hebdomadaire",
+            "measuredBy": "Infirmière Sophie",
+            "timestamp": "2024-10-23T14:00:00.000Z"
+        },
+        {
+            "id": 13,
+            "patientId": 4,
+            "type": "cholesterol",
+            "value": 235,
+            "unit": "mg/dL",
+            "notes": "LDL élevé, revoir régime",
+            "measuredBy": "Dr. Bernard",
+            "timestamp": "2024-10-30T09:50:00.000Z"
+        },
+        {
+            "id": 14,
+            "patientId": 5,
+            "type": "blood_pressure",
+            "systolic": 125,
+            "diastolic": 82,
+            "unit": "mmHg",
+            "notes": "Valeurs normales",
+            "measuredBy": "Dr. Martin",
+            "timestamp": "2024-10-22T15:30:00.000Z"
+        },
+        {
+            "id": 15,
+            "patientId": 5,
+            "type": "weight",
+            "value": 75.8,
+            "unit": "kg",
+            "notes": "",
+            "measuredBy": "Infirmière Claire",
+            "timestamp": "2024-10-22T15:30:00.000Z"
+        },
+        {
+            "patientId": 1,
+            "type": "blood_pressure",
+            "systolic": 135,
+            "diastolic": 87,
+            "unit": "mmHg",
+            "notes": "Contrôle après traitement",
+            "measuredBy": "Dr. Martin",
+            "timestamp": "2024-11-03T15:00:00.000Z",
+            "id": 16
         }
     ],
-    "notifications": [
+    "appointments": [
         {
             "id": 1,
-            "userId": 1,
-            "title": "Rendez-vous médical",
-            "message": "N'oubliez pas votre rendez-vous demain à 14h",
-            "type": "reminder",
-            "read": false,
-            "createdAt": "2024-11-03T10:00:00.000Z"
+            "patientId": 1,
+            "doctorName": "Dr. Martin",
+            "date": "2024-11-10T14:00:00.000Z",
+            "duration": 30,
+            "reason": "Contrôle tension artérielle",
+            "status": "scheduled",
+            "notes": ""
         },
         {
             "id": 2,
-            "userId": 1,
-            "title": "Objectif atteint !",
-            "message": "Bravo ! Vous avez atteint votre objectif de 10000 pas",
-            "type": "achievement",
-            "read": true,
-            "createdAt": "2024-11-02T22:00:00.000Z"
+            "patientId": 2,
+            "doctorName": "Dr. Bernard",
+            "date": "2024-11-08T10:30:00.000Z",
+            "duration": 45,
+            "reason": "Suivi asthme",
+            "status": "scheduled",
+            "notes": ""
+        },
+        {
+            "id": 3,
+            "patientId": 4,
+            "doctorName": "Dr. Bernard",
+            "date": "2024-11-06T09:00:00.000Z",
+            "duration": 60,
+            "reason": "Bilan cholestérol",
+            "status": "scheduled",
+            "notes": "Apporter résultats analyse sang"
         }
     ]
 }

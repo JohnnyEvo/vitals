@@ -29,6 +29,13 @@ Documentation de l'API de développement avec json-server :
 - Structure des données
 - Exemples d'utilisation
 
+### [Endpoints API](API_ENDPOINTS.md)
+Documentation détaillée des endpoints pour l'application Vitals :
+- Patients (liste, détail, CRUD)
+- Mesures / Signes vitaux (historique, ajout)
+- Rendez-vous
+- Exemples de requêtes et validation
+
 ## 🔗 Liens utiles
 
 ### Frameworks et outils

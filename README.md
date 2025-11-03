@@ -67,9 +67,12 @@ npm run api:watch
 
 **URL** : `http://localhost:3001`
 
-**Endpoints** : `/api/users`, `/api/vitals`, `/api/measurements`, `/api/notifications`
+**Endpoints principaux** :
+- `/api/patients` - Gestion des patients
+- `/api/measurements` - Mesures et signes vitaux (tension, glycémie, poids, etc.)
+- `/api/appointments` - Rendez-vous médicaux
 
-Voir [docs/API.md](docs/API.md) pour la documentation complète.
+Voir [docs/API.md](docs/API.md) et [docs/API_ENDPOINTS.md](docs/API_ENDPOINTS.md) pour la documentation complète.
 
 ## 📚 Documentation
 

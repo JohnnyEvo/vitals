@@ -43,10 +43,11 @@ json-server crée automatiquement des endpoints REST pour chaque collection dans
 
 ### Collections disponibles
 
-- **`/api/users`** - Utilisateurs
-- **`/api/vitals`** - Signes vitaux
-- **`/api/measurements`** - Mesures diverses
-- **`/api/notifications`** - Notifications
+- **`/api/patients`** - Patients et leurs informations médicales
+- **`/api/measurements`** - Mesures et signes vitaux (tension artérielle, glycémie, poids, cholestérol, etc.)
+- **`/api/appointments`** - Rendez-vous médicaux
+
+> **📖 Documentation détaillée** : Consultez [API_ENDPOINTS.md](API_ENDPOINTS.md) pour tous les endpoints, exemples de requêtes et validation des données.
 
 ### Opérations REST standard
 
@@ -54,43 +55,48 @@ Pour chaque collection, les opérations suivantes sont disponibles :
 
 ```bash
 # GET - Récupérer tous les éléments
-GET http://localhost:3001/api/users
+GET http://localhost:3001/api/patients
 
 # GET - Récupérer un élément par ID
-GET http://localhost:3001/api/users/1
+GET http://localhost:3001/api/patients/1
 
 # POST - Créer un nouvel élément
-POST http://localhost:3001/api/users
+POST http://localhost:3001/api/patients
 Content-Type: application/json
 
 {
-  "name": "New User",
-  "email": "new@example.com",
-  "age": 28,
-  "role": "user"
+  "firstName": "Nouveau",
+  "lastName": "Patient",
+  "dateOfBirth": "1990-01-01",
+  "gender": "M",
+  "email": "nouveau@email.com",
+  "phone": "06 00 00 00 00",
+  "bloodType": "O+",
+  "doctor": "Dr. Martin"
 }
 
 # PUT - Remplacer complètement un élément
-PUT http://localhost:3001/api/users/1
+PUT http://localhost:3001/api/patients/1
 Content-Type: application/json
 
 {
-  "name": "Updated User",
-  "email": "updated@example.com",
-  "age": 29,
-  "role": "admin"
+  "firstName": "Jean",
+  "lastName": "Dupont",
+  "phone": "06 99 99 99 99",
+  ...
 }
 
 # PATCH - Modifier partiellement un élément
-PATCH http://localhost:3001/api/users/1
+PATCH http://localhost:3001/api/patients/1
 Content-Type: application/json
 
 {
-  "age": 31
+  "phone": "06 99 99 99 99",
+  "lastVisit": "2024-11-03T10:00:00.000Z"
 }
 
 # DELETE - Supprimer un élément
-DELETE http://localhost:3001/api/users/1
+DELETE http://localhost:3001/api/patients/1
 ```
 
 ## 🔍 Fonctionnalités de json-server
@@ -99,7 +105,7 @@ DELETE http://localhost:3001/api/users/1
 
 ```bash
 # 10 premiers résultats
-GET http://localhost:3001/api/users?_page=1&_limit=10
+GET http://localhost:3001/api/patients?_page=1&_limit=10
 
 # Headers de réponse incluent :
 # - X-Total-Count: nombre total d'éléments
@@ -110,29 +116,35 @@ GET http://localhost:3001/api/users?_page=1&_limit=10
 
 ```bash
 # Trier par nom (ascendant)
-GET http://localhost:3001/api/users?_sort=name&_order=asc
+GET http://localhost:3001/api/patients?_sort=lastName&_order=asc
 
-# Trier par âge (descendant)
-GET http://localhost:3001/api/users?_sort=age&_order=desc
+# Trier les mesures par date (descendant - plus récentes d'abord)
+GET http://localhost:3001/api/measurements?_sort=timestamp&_order=desc
 
 # Trier par plusieurs champs
-GET http://localhost:3001/api/users?_sort=role,name&_order=asc,desc
+GET http://localhost:3001/api/patients?_sort=doctor,lastName&_order=asc,asc
 ```
 
 ### Filtres
 
 ```bash
-# Filtrer par rôle
-GET http://localhost:3001/api/users?role=admin
+# Filtrer par médecin
+GET http://localhost:3001/api/patients?doctor=Dr.%20Martin
 
-# Filtrer par âge supérieur à 25
-GET http://localhost:3001/api/users?age_gte=25
+# Filtrer les mesures d'un patient
+GET http://localhost:3001/api/measurements?patientId=1
 
-# Filtrer par âge entre 20 et 30
-GET http://localhost:3001/api/users?age_gte=20&age_lte=30
+# Filtrer par type de mesure
+GET http://localhost:3001/api/measurements?patientId=1&type=blood_pressure
+
+# Filtrer les rendez-vous par statut
+GET http://localhost:3001/api/appointments?status=scheduled
 
 # Recherche full-text
-GET http://localhost:3001/api/users?q=john
+GET http://localhost:3001/api/patients?q=Dupont
+
+# Combiner filtres, tri et limite
+GET http://localhost:3001/api/measurements?patientId=1&type=blood_pressure&_sort=timestamp&_order=desc&_limit=10
 ```
 
 ### Opérateurs disponibles
@@ -145,54 +157,46 @@ GET http://localhost:3001/api/users?q=john
 ### Relations
 
 ```bash
-# Inclure les relations (expand)
-GET http://localhost:3001/api/vitals?_embed=user
-GET http://localhost:3001/api/users?_embed=vitals
+# Inclure les mesures d'un patient
+GET http://localhost:3001/api/patients/1?_embed=measurements
 
-# Référencer un parent
-GET http://localhost:3001/api/vitals?_expand=user
+# Inclure les rendez-vous d'un patient
+GET http://localhost:3001/api/patients/1?_embed=appointments
+
+# Référencer un patient depuis une mesure
+GET http://localhost:3001/api/measurements/1?_expand=patient
 ```
 
 ### Slice (extraire une portion)
 
 ```bash
 # Éléments 20 à 30
-GET http://localhost:3001/api/users?_start=20&_end=30
+GET http://localhost:3001/api/measurements?_start=20&_end=30
 
-# 10 éléments à partir du 20ème
-GET http://localhost:3001/api/users?_start=20&_limit=10
+# 10 mesures à partir de la 20ème
+GET http://localhost:3001/api/measurements?_start=20&_limit=10
 ```
 
 ## 📝 Structure des données
 
-### User
+### Patient
 
 ```typescript
-interface User {
+interface Patient {
   id: number
-  name: string
+  firstName: string
+  lastName: string
+  dateOfBirth: string // Format YYYY-MM-DD
+  gender: 'M' | 'F'
   email: string
-  age: number
-  role: 'admin' | 'user'
+  phone: string
+  address: string
+  bloodType: string
+  allergies: string[]
+  medicalHistory: string
+  doctor: string
+  lastVisit: string // ISO 8601
   createdAt: string // ISO 8601
-}
-```
-
-### Vital
-
-```typescript
-interface Vital {
-  id: number
-  userId: number
-  heartRate: number
-  bloodPressure: {
-    systolic: number
-    diastolic: number
-  }
-  temperature: number
-  weight: number
-  height: number
-  timestamp: string // ISO 8601
 }
 ```
 
@@ -201,26 +205,35 @@ interface Vital {
 ```typescript
 interface Measurement {
   id: number
-  userId: number
-  type: 'glucose' | 'steps' | 'sleep' | string
-  value: number
+  patientId: number
+  type: 'blood_pressure' | 'glucose' | 'weight' | 'cholesterol' | 'temperature' | 'heart_rate'
+  
+  // Pour tension artérielle uniquement
+  systolic?: number
+  diastolic?: number
+  
+  // Pour autres mesures
+  value?: number
+  
   unit: string
+  notes: string
+  measuredBy: string
   timestamp: string // ISO 8601
-  notes?: string
 }
 ```
 
-### Notification
+### Appointment
 
 ```typescript
-interface Notification {
+interface Appointment {
   id: number
-  userId: number
-  title: string
-  message: string
-  type: 'reminder' | 'achievement' | 'alert' | string
-  read: boolean
-  createdAt: string // ISO 8601
+  patientId: number
+  doctorName: string
+  date: string // ISO 8601
+  duration: number // minutes
+  reason: string
+  status: 'scheduled' | 'completed' | 'cancelled' | 'no_show'
+  notes: string
 }
 ```
 
@@ -268,8 +281,9 @@ Ajoutez simplement une nouvelle clé dans `db.json` :
 
 ```json
 {
-  "users": [...],
-  "vitals": [...],
+  "patients": [...],
+  "measurements": [...],
+  "appointments": [...],
   "maNouvelleDonnee": [
     {
       "id": 1,
@@ -297,15 +311,22 @@ Dans vos tests Vitest, vous pouvez :
 2. **Utiliser l'API mock réelle** (pour tests d'intégration)
 
 ```typescript
-// tests/api/users.spec.ts
+// tests/api/patients.spec.ts
 import { describe, it, expect, beforeAll, afterAll } from 'vitest'
 
-describe('Users API', () => {
-  it('should fetch users', async () => {
-    const response = await fetch('http://localhost:3001/api/users')
-    const users = await response.json()
-    expect(users).toBeInstanceOf(Array)
-    expect(users.length).toBeGreaterThan(0)
+describe('Patients API', () => {
+  it('should fetch patients', async () => {
+    const response = await fetch('http://localhost:3001/api/patients')
+    const patients = await response.json()
+    expect(patients).toBeInstanceOf(Array)
+    expect(patients.length).toBeGreaterThan(0)
+  })
+  
+  it('should fetch patient measurements', async () => {
+    const response = await fetch('http://localhost:3001/api/measurements?patientId=1')
+    const measurements = await response.json()
+    expect(measurements).toBeInstanceOf(Array)
+    expect(measurements.every(m => m.patientId === 1)).toBe(true)
   })
 })
 ```
