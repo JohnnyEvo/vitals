@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">vitals</string>
+    <string name="title_activity_main">vitals</string>
+    <string name="package_name">com.boli.vitals</string>
+    <string name="custom_url_scheme">com.boli.vitals</string>
+</resources>
