@@ -4,10 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [
-    vue(),
-    tailwindcss(),
-  ],
+  plugins: [vue(), tailwindcss()],
   test: {
     globals: true,
     environment: 'happy-dom',
@@ -17,11 +14,7 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'json', 'html'],
       include: ['src/**/*.{js,ts,vue}'],
-      exclude: [
-        'src/**/*.d.ts',
-        'src/main.ts',
-        'src/style.css',
-      ],
+      exclude: ['src/**/*.d.ts', 'src/main.ts', 'src/style.css'],
       all: true,
       reportsDirectory: './coverage',
     },

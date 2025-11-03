@@ -24,13 +24,30 @@ npm test
 # Lancer les tests avec l'interface UI
 npm run test:ui
 
+# Lancer les tests une seule fois
+npm run test:run
+
 # Générer un rapport de couverture
 npm run test:coverage
 ```
 
+## 🔍 Qualité du code
+
+```bash
+# Linter le code avec ESLint (auto-fix)
+npm run lint
+
+# Formater le code avec Prettier
+npm run format
+```
+
 ## 📚 Documentation
 
-- **[Guide de Test](docs/TESTING.md)** - Documentation complète sur les tests avec Vitest et Testing Library
+Consultez le dossier `docs/` pour la documentation complète :
+
+- **[Index de la documentation](docs/README.md)** - Vue d'ensemble de toute la documentation
+- **[Guide de Développement](docs/DEVELOPMENT.md)** - Workflow, standards et bonnes pratiques
+- **[Guide de Test](docs/TESTING.md)** - Tests avec Vitest et Testing Library
 
 ## 📁 Structure du projet
 
@@ -50,15 +67,30 @@ vitals/
 
 ## 🛠️ Technologies
 
-- **Vue 3** - Framework JavaScript progressif
-- **Vite** - Build tool rapide
-- **TypeScript** - Typage statique
-- **Capacitor** - Framework d'applications natives
-- **Tailwind CSS** - Framework CSS utility-first
-- **Pinia** - State management
-- **Vue Router** - Routing
-- **Vitest** - Framework de test
-- **Testing Library** - Utilities de test centrées utilisateur
+### Framework & Build
+- **Vue 3** (v3.5.22) - Framework JavaScript progressif
+- **Vite** (v7.1.12) - Build tool ultra-rapide
+- **TypeScript** (v5.9.3) - Typage statique
+
+### Mobile
+- **Capacitor** (v7.4.4) - Framework d'applications natives cross-platform
+
+### State Management & Routing
+- **Pinia** (v3.0.3) - Store state management
+- **Vue Router** (v4.6.3) - Routing officiel Vue
+
+### Styling
+- **Tailwind CSS** (v4.1.16) - Framework CSS utility-first
+- **DaisyUI** (v5.4.2) - Composants UI pour Tailwind
+
+### Testing
+- **Vitest** (v3.2.4) - Framework de test ultra-rapide
+- **Testing Library** (v8.1.0) - Tests centrés utilisateur
+- **Happy DOM** (v20.0.10) - Environnement DOM léger
+
+### Code Quality
+- **ESLint** (v9.39.0) - Linter JavaScript/TypeScript
+- **Prettier** (v3.6.2) - Formatage automatique du code
 
 ## 📱 Build Mobile
 

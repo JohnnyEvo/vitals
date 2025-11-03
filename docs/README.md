@@ -4,6 +4,15 @@ Bienvenue dans la documentation du projet Vitals.
 
 ## 📖 Guides disponibles
 
+### [Guide de Développement](DEVELOPMENT.md)
+Guide complet pour développer sur le projet :
+- Structure du projet
+- Workflow de développement
+- Standards de code et conventions
+- Configuration des outils
+- Build et déploiement mobile
+- Debugging et FAQ
+
 ### [Guide de Test](TESTING.md)
 Documentation complète sur les tests avec Vitest et Testing Library :
 - Configuration de l'environnement de test
