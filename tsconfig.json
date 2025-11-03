@@ -17,12 +17,17 @@
         "lib": [
             "esnext",
             "dom"
+        ],
+        "types": [
+            "vitest/globals"
         ]
     },
     "include": [
         "src/**/*.ts",
         "src/**/*.d.ts",
-        "src/**/*.vue"
+        "src/**/*.vue",
+        "tests/**/*.ts",
+        "vitest.setup.ts"
     ],
     "exclude": [
         "node_modules",

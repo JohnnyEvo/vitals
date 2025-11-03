@@ -1,0 +1,47 @@
+# Documentation Vitals
+
+Bienvenue dans la documentation du projet Vitals.
+
+## 📖 Guides disponibles
+
+### [Guide de Test](TESTING.md)
+Documentation complète sur les tests avec Vitest et Testing Library :
+- Configuration de l'environnement de test
+- Écriture de tests unitaires
+- Utilisation de Testing Library
+- Bonnes pratiques
+- Exemples de code
+
+## 🔗 Liens utiles
+
+### Frameworks et outils
+- [Vue 3 Documentation](https://vuejs.org/)
+- [Vite Documentation](https://vitejs.dev/)
+- [Capacitor Documentation](https://capacitorjs.com/)
+- [TypeScript Documentation](https://www.typescriptlang.org/)
+
+### CSS et UI
+- [Tailwind CSS](https://tailwindcss.com/)
+- [DaisyUI](https://daisyui.com/)
+
+### Tests
+- [Vitest Documentation](https://vitest.dev/)
+- [Testing Library](https://testing-library.com/)
+- [Vue Test Utils](https://test-utils.vuejs.org/)
+
+### State Management & Routing
+- [Pinia Documentation](https://pinia.vuejs.org/)
+- [Vue Router Documentation](https://router.vuejs.org/)
+
+## 📝 Contribuer à la documentation
+
+Pour ajouter ou modifier la documentation :
+
+1. Créez ou modifiez un fichier `.md` dans ce dossier
+2. Ajoutez un lien dans ce README
+3. Mettez à jour le README principal du projet si nécessaire
+
+## 🆘 Besoin d'aide ?
+
+Si vous avez des questions ou suggestions pour améliorer la documentation, n'hésitez pas à créer une issue ou ouvrir une discussion.
+
