@@ -5,7 +5,7 @@ const customMiddlewares = require('./middlewares.cjs')
 const server = jsonServer.create()
 const router = jsonServer.router(path.join(__dirname, 'db.json'))
 const middlewares = jsonServer.defaults({
-    static: path.join(__dirname, '../public'),
+  static: path.join(__dirname, '../public'),
 })
 
 // Port
@@ -25,7 +25,6 @@ server.use('/api', router)
 
 // Démarrer le serveur
 server.listen(PORT, () => {
-    console.log(`🚀 JSON Server is running on http://localhost:${PORT}`)
-    console.log(`📊 Resources available at http://localhost:${PORT}/api`)
+  console.log(`🚀 JSON Server is running on http://localhost:${PORT}`)
+  console.log(`📊 Resources available at http://localhost:${PORT}/api`)
 })
-

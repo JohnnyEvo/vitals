@@ -337,7 +337,7 @@ describe('DetailPatient', () => {
     })
 
     it('switches to measures tab when clicking on it', async () => {
-      const { getByRole, queryByText, getByText } = render(Patient, {
+      const { getByRole, getByText } = render(Patient, {
         global: {
           plugins: [createPinia(), i18n, router],
         },

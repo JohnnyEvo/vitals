@@ -213,7 +213,6 @@ describe('DefinitionList', () => {
       })
 
       const dt = container.querySelector('dt')
-      const dd = container.querySelector('dd')
 
       expect(dt).toHaveClass('text-xs')
 

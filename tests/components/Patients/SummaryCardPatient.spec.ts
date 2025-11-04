@@ -298,7 +298,7 @@ describe('SummaryCardPatient', () => {
       const router = createRouterForTest()
       const specialCharPatient = {
         ...mockPatient,
-        firstName: "Jean-François",
+        firstName: 'Jean-François',
         lastName: "O'Connor-Müller",
       }
 
@@ -434,4 +434,3 @@ describe('SummaryCardPatient', () => {
     })
   })
 })
-

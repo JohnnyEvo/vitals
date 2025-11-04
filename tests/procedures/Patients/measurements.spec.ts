@@ -1,5 +1,9 @@
 import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest'
-import { getMeasurements, createMeasurement, type Measurement } from '../../../src/procedures/Patients/measurements'
+import {
+  getMeasurements,
+  createMeasurement,
+  type Measurement,
+} from '../../../src/procedures/Patients/measurements'
 
 describe('getMeasurements', () => {
   const mockPatientId = 123
@@ -558,7 +562,9 @@ describe('createMeasurement', () => {
         status: 500,
       })
 
-      await expect(createMeasurement(newMeasurementData)).rejects.toThrow('Failed to create measurement')
+      await expect(createMeasurement(newMeasurementData)).rejects.toThrow(
+        'Failed to create measurement'
+      )
     })
 
     it('throws error when API returns 400 Bad Request', async () => {
@@ -577,7 +583,9 @@ describe('createMeasurement', () => {
         status: 400,
       })
 
-      await expect(createMeasurement(newMeasurementData)).rejects.toThrow('Failed to create measurement')
+      await expect(createMeasurement(newMeasurementData)).rejects.toThrow(
+        'Failed to create measurement'
+      )
     })
 
     it('throws error when API returns 404 Not Found', async () => {
@@ -596,7 +604,9 @@ describe('createMeasurement', () => {
         status: 404,
       })
 
-      await expect(createMeasurement(newMeasurementData)).rejects.toThrow('Failed to create measurement')
+      await expect(createMeasurement(newMeasurementData)).rejects.toThrow(
+        'Failed to create measurement'
+      )
     })
 
     it('throws error when network request fails', async () => {
@@ -635,10 +645,7 @@ describe('createMeasurement', () => {
 
       await createMeasurement(newMeasurementData)
 
-      expect(fetch).toHaveBeenCalledWith(
-        `${mockApiUrl}/measurements`,
-        expect.any(Object)
-      )
+      expect(fetch).toHaveBeenCalledWith(`${mockApiUrl}/measurements`, expect.any(Object))
     })
 
     it('handles measurement with all optional fields', async () => {

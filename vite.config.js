@@ -12,7 +12,7 @@ export default defineConfig({
     include: ['tests/**/*.{test,spec}.{js,ts}'],
     coverage: {
       provider: 'v8',
-      reporter: ['text', 'json', 'html'],
+      reporter: ['text', 'json', 'html', 'cobertura'],
       include: ['src/**/*.{js,ts,vue}'],
       exclude: ['src/**/*.d.ts', 'src/main.ts', 'src/style.css'],
       all: true,

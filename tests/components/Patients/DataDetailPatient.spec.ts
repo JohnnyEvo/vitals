@@ -1,6 +1,6 @@
 import { render } from '@testing-library/vue'
 import DataDetailPatient from '../../../src/components/Patients/DataDetailPatient.vue'
-import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { describe, it, expect, beforeEach } from 'vitest'
 import { i18n } from '../../../src/plugins/i18n'
 import type { Patient } from '../../../src/procedures/Patients/patients'
 

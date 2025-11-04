@@ -50,4 +50,3 @@ describe('Router', () => {
     expect(route.matched[0].components?.default).toBeDefined()
   })
 })
-

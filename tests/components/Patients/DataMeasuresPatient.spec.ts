@@ -263,7 +263,7 @@ describe('DataMeasuresPatient', () => {
       mockLoading.value = false
       mockGet.mockResolvedValue(mockMeasurements)
 
-      const { container, getByText } = render(DataMeasuresPatient, {
+      const { container } = render(DataMeasuresPatient, {
         props: { patientId: 1 },
         global: { plugins: [i18n] },
       })

@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/vue'
 import { userEvent } from '@testing-library/user-event'
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import Tabs from '../../src/components/Tabs.vue'
 import { i18n } from '../../src/plugins/i18n'
 
@@ -122,7 +122,7 @@ describe('Tabs', () => {
 
     it('removes active class from previously active tab', async () => {
       const user = userEvent.setup()
-      const { container } = render(Tabs, {
+      render(Tabs, {
         props: { tabs: mockTabs },
         global: { plugins: [i18n] },
       })
@@ -199,7 +199,7 @@ describe('Tabs', () => {
         global: { plugins: [i18n] },
       })
 
-      let firstTab = screen.getByRole('tab', { name: 'Tab 1' })
+      const firstTab = screen.getByRole('tab', { name: 'Tab 1' })
       expect(firstTab).toHaveClass('tab-active')
 
       await rerender({
@@ -266,13 +266,13 @@ describe('Tabs', () => {
         global: { plugins: [i18n] },
       })
 
-      expect(getByText('This is a very long tab label that might cause layout issues')).toBeInTheDocument()
+      expect(
+        getByText('This is a very long tab label that might cause layout issues')
+      ).toBeInTheDocument()
     })
 
     it('handles special characters in labels', () => {
-      const specialTabs = [
-        { label: 'Tab & <Special> "Chars"', value: 'special' },
-      ]
+      const specialTabs = [{ label: 'Tab & <Special> "Chars"', value: 'special' }]
 
       const { getByText } = render(Tabs, {
         props: { tabs: specialTabs },
@@ -352,4 +352,3 @@ describe('Tabs', () => {
     })
   })
 })
-

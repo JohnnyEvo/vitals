@@ -44,7 +44,9 @@ describe('i18n Plugin', () => {
 
       it('should have add measurement modal translations', () => {
         expect(t('navigation.addMeasurementModal.title')).toBe('Ajouter une mesure')
-        expect(t('navigation.addMeasurementModal.description')).toBe('Ajoutez une nouvelle mesure pour ce patient')
+        expect(t('navigation.addMeasurementModal.description')).toBe(
+          'Ajoutez une nouvelle mesure pour ce patient'
+        )
         expect(t('navigation.addMeasurementModal.cancel')).toBe('Annuler')
         expect(t('navigation.addMeasurementModal.save')).toBe('Enregistrer')
       })
@@ -99,7 +101,9 @@ describe('i18n Plugin', () => {
       })
 
       it('should support parametrized view patient label', () => {
-        expect(t('patients.summary.viewPatient', { name: 'Jean Dupont' })).toBe('Voir le profil de Jean Dupont')
+        expect(t('patients.summary.viewPatient', { name: 'Jean Dupont' })).toBe(
+          'Voir le profil de Jean Dupont'
+        )
       })
     })
 
@@ -131,16 +135,24 @@ describe('i18n Plugin', () => {
       })
 
       it('should have measurement table translations', () => {
-        expect(t('patients.measurements.table.caption', { type: 'glucose' })).toBe('Mesures de glucose')
+        expect(t('patients.measurements.table.caption', { type: 'glucose' })).toBe(
+          'Mesures de glucose'
+        )
       })
 
       it('should have add measurement modal translations', () => {
         expect(t('patients.measurements.addMeasurementModal.title')).toBe('Ajouter une mesure')
-        expect(t('patients.measurements.addMeasurementModal.description')).toBe('Ajoutez une nouvelle mesure pour ce patient')
+        expect(t('patients.measurements.addMeasurementModal.description')).toBe(
+          'Ajoutez une nouvelle mesure pour ce patient'
+        )
         expect(t('patients.measurements.addMeasurementModal.cancel')).toBe('Annuler')
         expect(t('patients.measurements.addMeasurementModal.save')).toBe('Enregistrer')
-        expect(t('patients.measurements.addMeasurementModal.success')).toBe('Mesure ajoutée avec succès')
-        expect(t('patients.measurements.addMeasurementModal.error')).toBe("Erreur lors de l'ajout de la mesure")
+        expect(t('patients.measurements.addMeasurementModal.success')).toBe(
+          'Mesure ajoutée avec succès'
+        )
+        expect(t('patients.measurements.addMeasurementModal.error')).toBe(
+          "Erreur lors de l'ajout de la mesure"
+        )
       })
 
       it('should have measurement type translations', () => {
@@ -176,7 +188,9 @@ describe('i18n Plugin', () => {
         expect(t('errors.loadingPatient')).toBe('Erreur lors du chargement du patient')
         expect(t('errors.noData')).toBe('Aucune donnée disponible')
         expect(t('errors.network')).toBe('Erreur réseau : impossible de se connecter au serveur')
-        expect(t('errors.timeout')).toBe("Délai d'attente dépassé : le serveur a mis trop de temps à répondre")
+        expect(t('errors.timeout')).toBe(
+          "Délai d'attente dépassé : le serveur a mis trop de temps à répondre"
+        )
         expect(t('errors.apiUnavailable')).toBe("L'API n'est pas disponible")
         expect(t('errors.unknown')).toBe("Une erreur inattendue s'est produite")
       })
@@ -196,7 +210,9 @@ describe('i18n Plugin', () => {
 
     it('should handle deep nested translation keys', () => {
       const t = i18n.global.t
-      expect(t('patients.measurements.addMeasurementModal.success')).toBe('Mesure ajoutée avec succès')
+      expect(t('patients.measurements.addMeasurementModal.success')).toBe(
+        'Mesure ajoutée avec succès'
+      )
     })
   })
 
@@ -217,11 +233,15 @@ describe('i18n Plugin', () => {
     })
 
     it('should replace parameter in measurement table caption', () => {
-      expect(t('patients.measurements.table.caption', { type: 'température' })).toBe('Mesures de température')
+      expect(t('patients.measurements.table.caption', { type: 'température' })).toBe(
+        'Mesures de température'
+      )
     })
 
     it('should handle special characters in parameters', () => {
-      expect(t('patients.summary.viewPatient', { name: 'Jean-François O\'Neill' })).toBe('Voir le profil de Jean-François O\'Neill')
+      expect(t('patients.summary.viewPatient', { name: "Jean-François O'Neill" })).toBe(
+        "Voir le profil de Jean-François O'Neill"
+      )
     })
 
     it('should handle empty parameters', () => {
@@ -370,4 +390,3 @@ describe('i18n Plugin', () => {
     })
   })
 })
-
