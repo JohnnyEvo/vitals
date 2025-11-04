@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Patient } from '@/procedures/Patients/patients'
+import { Patient } from '../../procedures/Patients/patients'
 import { computed } from 'vue'
 import DefinitionList, { type DataItem } from '../DefinitionList.vue'
 import { useI18n } from 'vue-i18n'

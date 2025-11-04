@@ -2,7 +2,7 @@
 import { useI18n } from 'vue-i18n'
 import { ref, onMounted, computed } from 'vue'
 import usePatient from '../../composables/usePatient'
-import { Patient } from '@/procedures/Patients/patients'
+import { Patient } from '../../procedures/Patients/patients'
 import { useRouteParams } from '@vueuse/router'
 import Back from '../Back.vue'
 import DataDetailPatient from './DataDetailPatient.vue'
