@@ -18,7 +18,7 @@ const { data } = defineProps<{
     <div class="list-row" v-for="(item, key) in data" :key="key">
       <div class="flex flex-col-reverse">
         <dt class="text-xs uppercase font-semibold opacity-60">{{ item.label }}</dt>
-        <dd class="text-lg">{{ item.value || t('errors.noData') }}</dd>
+        <dd>{{ item.value || t('errors.noData') }}</dd>
       </div>
     </div>
   </dl>

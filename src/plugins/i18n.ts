@@ -51,6 +51,10 @@ export const i18n = createI18n({
           title: 'Profil de {name}',
           loading: 'Chargement du patient...',
           error: 'Erreur lors du chargement du patient',
+          tabs: {
+            information: 'Informations',
+            measures: 'Mesures',
+          },
         },
       },
       errors: {
