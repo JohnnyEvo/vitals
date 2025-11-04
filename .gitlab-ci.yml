@@ -1,0 +1,483 @@
+# Pipeline CI/CD pour l'application Vitals
+# Documentation GitLab CI: https://docs.gitlab.com/ee/ci/
+
+# Définition des stages du pipeline
+stages:
+  - install
+  - lint
+  - test
+  - build
+  - deploy
+  - post-deploy
+
+# Variables globales
+variables:
+  # Configuration Node.js
+  NODE_VERSION: '20'
+  NPM_CONFIG_CACHE: '$CI_PROJECT_DIR/.npm'
+
+  # Configuration de cache
+  CACHE_COMPRESSION_LEVEL: 'fast'
+
+  # Désactiver les prompts interactifs
+  CI: 'true'
+
+  # Configuration des tests
+  VITEST_MIN_COVERAGE: '95'
+
+# Template pour la configuration Node.js
+.node-template: &node-template
+  image: node:${NODE_VERSION}-alpine
+  before_script:
+    - node --version
+    - npm --version
+    - apk add --no-cache git
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
+      - node_modules/
+    policy: pull
+
+# Template pour l'installation des dépendances
+.install-template: &install-template
+  <<: *node-template
+  stage: install
+  script:
+    - npm ci --prefer-offline --no-audit
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
+      - node_modules/
+    policy: pull-push
+  artifacts:
+    paths:
+      - node_modules/
+    expire_in: 1 hour
+
+###################
+# STAGE: INSTALL
+###################
+
+install:dependencies:
+  <<: *install-template
+  only:
+    - branches
+    - tags
+    - merge_requests
+
+###################
+# STAGE: LINT
+###################
+
+lint:eslint:
+  <<: *node-template
+  stage: lint
+  needs:
+    - install:dependencies
+  script:
+    - echo "🔍 Running ESLint..."
+    - npm run lint
+  only:
+    - merge_requests
+    - main
+    - develop
+  allow_failure: false
+
+lint:prettier:
+  <<: *node-template
+  stage: lint
+  needs:
+    - install:dependencies
+  script:
+    - echo "✨ Checking code formatting with Prettier..."
+    - npx prettier --check "src/**/*.{js,ts,vue,json,md}"
+  only:
+    - merge_requests
+    - main
+    - develop
+  allow_failure: true
+
+lint:typescript:
+  <<: *node-template
+  stage: lint
+  needs:
+    - install:dependencies
+  script:
+    - echo "🔧 Type checking with TypeScript..."
+    - npx tsc --noEmit
+  only:
+    - merge_requests
+    - main
+    - develop
+  allow_failure: false
+
+###################
+# STAGE: TEST
+###################
+
+test:unit:
+  <<: *node-template
+  stage: test
+  needs:
+    - install:dependencies
+  script:
+    - echo "🧪 Running unit tests..."
+    - npm run test:run
+  coverage: '/All files[^|]*\|[^|]*\s+([\d\.]+)/'
+  artifacts:
+    when: always
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml
+    paths:
+      - coverage/
+    expire_in: 30 days
+  only:
+    - branches
+    - tags
+    - merge_requests
+
+test:coverage:
+  <<: *node-template
+  stage: test
+  needs:
+    - install:dependencies
+  script:
+    - echo "📊 Generating coverage report..."
+    - npm run test:coverage
+    - echo "Coverage threshold ${VITEST_MIN_COVERAGE}%"
+    - |
+      # Extraire le pourcentage de couverture du terminal
+      COVERAGE=$(npm run test:coverage 2>&1 | grep -oP 'All files[^|]*\|[^|]*\s+\K[\d\.]+' | head -1 || echo "0")
+      echo "Current coverage: ${COVERAGE}%"
+      # Comparaison simple (Alpine n'a pas bc par défaut)
+      COVERAGE_INT=${COVERAGE%.*}
+      if [ "$COVERAGE_INT" -lt "$VITEST_MIN_COVERAGE" ]; then
+        echo "❌ Coverage ${COVERAGE}% is below threshold ${VITEST_MIN_COVERAGE}%"
+        exit 1
+      else
+        echo "✅ Coverage ${COVERAGE}% meets threshold ${VITEST_MIN_COVERAGE}%"
+      fi
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml
+    paths:
+      - coverage/
+    expire_in: 30 days
+  only:
+    - main
+    - develop
+  allow_failure: false
+
+###################
+# STAGE: BUILD
+###################
+
+build:web:
+  <<: *node-template
+  stage: build
+  needs:
+    - install:dependencies
+    - job: test:unit
+      artifacts: false
+  script:
+    - echo "🏗️  Building web application..."
+    - npm run build
+    - echo "📦 Build size:"
+    - du -sh dist
+    - ls -lh dist/assets/
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+  only:
+    - main
+    - develop
+    - tags
+
+build:web:staging:
+  <<: *node-template
+  stage: build
+  needs:
+    - install:dependencies
+  script:
+    - echo "🏗️  Building web application for staging..."
+    - echo "VITE_API_URL=https://api-staging.vitals.example.com" > .env.production
+    - npm run build
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 3 days
+  only:
+    - develop
+  environment:
+    name: staging
+    url: https://staging.vitals.example.com
+
+build:web:production:
+  <<: *node-template
+  stage: build
+  needs:
+    - install:dependencies
+  script:
+    - echo "🏗️  Building web application for production..."
+    - echo "VITE_API_URL=https://api.vitals.example.com" > .env.production
+    - npm run build
+    - echo "📦 Production build size:"
+    - du -sh dist
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 month
+  only:
+    - main
+    - tags
+  environment:
+    name: production
+    url: https://vitals.example.com
+
+build:android:
+  image: mingc/android-build-box:latest
+  stage: build
+  needs:
+    - build:web:production
+  before_script:
+    - node --version
+    - java -version
+  script:
+    - echo "📱 Building Android application..."
+    - npm ci --prefer-offline
+    - npx cap sync android
+    - cd android
+    - ./gradlew assembleRelease
+    - echo "📦 APK generated:"
+    - ls -lh app/build/outputs/apk/release/
+  artifacts:
+    paths:
+      - android/app/build/outputs/apk/release/*.apk
+    expire_in: 1 month
+  only:
+    - tags
+  when: manual
+
+build:ios:
+  image: node:${NODE_VERSION}
+  stage: build
+  needs:
+    - build:web:production
+  script:
+    - echo "🍎 Preparing iOS build..."
+    - npm ci --prefer-offline
+    - npx cap sync ios
+    - echo "✅ iOS project ready for Xcode build"
+    - echo "⚠️  iOS build requires macOS/Xcode - use manual pipeline or local build"
+  artifacts:
+    paths:
+      - ios/
+    expire_in: 1 week
+  only:
+    - tags
+  when: manual
+
+###################
+# STAGE: DEPLOY
+###################
+
+deploy:staging:
+  image: alpine:latest
+  stage: deploy
+  needs:
+    - build:web:staging
+  before_script:
+    - apk add --no-cache openssh-client rsync
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh-keyscan $STAGING_SERVER >> ~/.ssh/known_hosts
+  script:
+    - echo "🚀 Deploying to staging environment..."
+    - rsync -avz --delete dist/ $STAGING_USER@$STAGING_SERVER:$STAGING_PATH
+    - echo "✅ Deployed to https://staging.vitals.example.com"
+  environment:
+    name: staging
+    url: https://staging.vitals.example.com
+    on_stop: stop:staging
+  only:
+    - develop
+  when: manual
+
+stop:staging:
+  image: alpine:latest
+  stage: deploy
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - echo "🛑 Stopping staging environment..."
+  environment:
+    name: staging
+    action: stop
+  only:
+    - develop
+  when: manual
+
+deploy:production:
+  image: alpine:latest
+  stage: deploy
+  needs:
+    - build:web:production
+  before_script:
+    - apk add --no-cache openssh-client rsync
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh-keyscan $PRODUCTION_SERVER >> ~/.ssh/known_hosts
+  script:
+    - echo "🚀 Deploying to production environment..."
+    - rsync -avz --delete dist/ $PRODUCTION_USER@$PRODUCTION_SERVER:$PRODUCTION_PATH
+    - echo "✅ Deployed to https://vitals.example.com"
+  environment:
+    name: production
+    url: https://vitals.example.com
+  only:
+    - main
+    - tags
+  when: manual
+
+# Déploiement sur AWS S3 (exemple alternatif)
+deploy:s3:production:
+  image: python:3.11-alpine
+  stage: deploy
+  needs:
+    - build:web:production
+  before_script:
+    - pip install awscli
+  script:
+    - echo "☁️  Deploying to AWS S3..."
+    - aws s3 sync dist/ s3://$S3_BUCKET_PRODUCTION --delete --cache-control "public, max-age=31536000"
+    - aws s3 cp dist/index.html s3://$S3_BUCKET_PRODUCTION/index.html --cache-control "no-cache"
+    - aws cloudfront create-invalidation --distribution-id $CLOUDFRONT_DISTRIBUTION_ID --paths "/*"
+    - echo "✅ Deployed to S3 and CloudFront cache invalidated"
+  environment:
+    name: production-aws
+    url: https://vitals.example.com
+  only:
+    - main
+    - tags
+  when: manual
+
+###################
+# STAGE: POST-DEPLOY
+###################
+
+smoke-test:staging:
+  image: alpine:latest
+  stage: post-deploy
+  needs:
+    - deploy:staging
+  before_script:
+    - apk add --no-cache curl
+  script:
+    - echo "🔬 Running smoke tests on staging..."
+    - |
+      HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" https://staging.vitals.example.com)
+      if [ "$HTTP_CODE" -eq 200 ]; then
+        echo "✅ Staging is responding with HTTP 200"
+      else
+        echo "❌ Staging responded with HTTP $HTTP_CODE"
+        exit 1
+      fi
+    - echo "✅ All smoke tests passed"
+  only:
+    - develop
+  allow_failure: false
+
+smoke-test:production:
+  image: alpine:latest
+  stage: post-deploy
+  needs:
+    - deploy:production
+  before_script:
+    - apk add --no-cache curl
+  script:
+    - echo "🔬 Running smoke tests on production..."
+    - |
+      HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" https://vitals.example.com)
+      if [ "$HTTP_CODE" -eq 200 ]; then
+        echo "✅ Production is responding with HTTP 200"
+      else
+        echo "❌ Production responded with HTTP $HTTP_CODE"
+        exit 1
+      fi
+    - echo "✅ All smoke tests passed"
+  only:
+    - main
+    - tags
+  allow_failure: false
+
+notify:success:
+  image: alpine:latest
+  stage: post-deploy
+  before_script:
+    - apk add --no-cache curl
+  script:
+    - echo "📢 Sending success notification..."
+    - |
+      curl -X POST $SLACK_WEBHOOK_URL \
+        -H 'Content-Type: application/json' \
+        -d "{
+          \"text\": \"✅ Pipeline réussi pour ${CI_PROJECT_NAME}\",
+          \"attachments\": [{
+            \"color\": \"good\",
+            \"fields\": [
+              {\"title\": \"Branche\", \"value\": \"${CI_COMMIT_REF_NAME}\", \"short\": true},
+              {\"title\": \"Commit\", \"value\": \"${CI_COMMIT_SHORT_SHA}\", \"short\": true},
+              {\"title\": \"Auteur\", \"value\": \"${GITLAB_USER_NAME}\", \"short\": true},
+              {\"title\": \"Pipeline\", \"value\": \"#${CI_PIPELINE_ID}\", \"short\": true}
+            ]
+          }]
+        }"
+  only:
+    - main
+    - develop
+  when: on_success
+  allow_failure: true
+
+notify:failure:
+  image: alpine:latest
+  stage: post-deploy
+  before_script:
+    - apk add --no-cache curl
+  script:
+    - echo "🚨 Sending failure notification..."
+    - |
+      curl -X POST $SLACK_WEBHOOK_URL \
+        -H 'Content-Type: application/json' \
+        -d "{
+          \"text\": \"❌ Pipeline échoué pour ${CI_PROJECT_NAME}\",
+          \"attachments\": [{
+            \"color\": \"danger\",
+            \"fields\": [
+              {\"title\": \"Branche\", \"value\": \"${CI_COMMIT_REF_NAME}\", \"short\": true},
+              {\"title\": \"Commit\", \"value\": \"${CI_COMMIT_SHORT_SHA}\", \"short\": true},
+              {\"title\": \"Auteur\", \"value\": \"${GITLAB_USER_NAME}\", \"short\": true},
+              {\"title\": \"Pipeline\", \"value\": \"#${CI_PIPELINE_ID}\", \"short\": true},
+              {\"title\": \"Job échoué\", \"value\": \"${CI_JOB_NAME}\", \"short\": false}
+            ]
+          }]
+        }"
+  only:
+    - main
+    - develop
+  when: on_failure
+  allow_failure: true
