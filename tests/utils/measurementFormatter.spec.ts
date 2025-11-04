@@ -99,7 +99,7 @@ describe('measurementFormatter', () => {
         locale: 'en-US',
       })
 
-      expect(result.value).toBe('')
+      expect(result.value).toBe(0)
     })
 
     it('formats with different locales correctly', () => {
@@ -477,4 +477,3 @@ describe('measurementFormatter', () => {
     })
   })
 })
-

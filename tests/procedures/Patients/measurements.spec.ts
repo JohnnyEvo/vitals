@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest'
-import { getMeasurements, type Measurement } from '../../../src/procedures/Patients/measurements'
+import { getMeasurements, createMeasurement, type Measurement } from '../../../src/procedures/Patients/measurements'
 
 describe('getMeasurements', () => {
   const mockPatientId = 123
@@ -436,6 +436,265 @@ describe('getMeasurements', () => {
 
       expect(result[0].notes).toContain('après')
       expect(result[0].measuredBy).toContain('Jean-François')
+    })
+  })
+})
+
+describe('createMeasurement', () => {
+  const mockApiUrl = 'http://localhost:3000'
+
+  beforeEach(() => {
+    vi.stubEnv('VITE_API_URL', mockApiUrl)
+  })
+
+  afterEach(() => {
+    vi.unstubAllEnvs()
+    vi.restoreAllMocks()
+  })
+
+  describe('Successful Creation', () => {
+    it('creates a new measurement and returns it', async () => {
+      const newMeasurementData: Omit<Measurement, 'id'> = {
+        patientId: 123,
+        type: 'glucose',
+        value: 110,
+        unit: 'mg/dL',
+        timestamp: '2024-01-05T10:00:00Z',
+        notes: 'Fasting glucose',
+        measuredBy: 'Dr. Jones',
+      }
+
+      const createdMeasurement: Measurement = {
+        ...newMeasurementData,
+        id: 1,
+      }
+
+      global.fetch = vi.fn().mockResolvedValueOnce({
+        ok: true,
+        json: async () => createdMeasurement,
+      })
+
+      const result = await createMeasurement(newMeasurementData)
+
+      expect(fetch).toHaveBeenCalledWith(`${mockApiUrl}/measurements`, {
+        method: 'POST',
+        body: JSON.stringify(newMeasurementData),
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      })
+      expect(result).toEqual(createdMeasurement)
+    })
+
+    it('sends correct headers in POST request', async () => {
+      const newMeasurementData: Omit<Measurement, 'id'> = {
+        patientId: 456,
+        type: 'temperature',
+        value: 98.6,
+        unit: '°F',
+        timestamp: '2024-01-05T10:00:00Z',
+        notes: 'Normal temperature',
+        measuredBy: 'Nurse',
+      }
+
+      global.fetch = vi.fn().mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ ...newMeasurementData, id: 2 }),
+      })
+
+      await createMeasurement(newMeasurementData)
+
+      expect(fetch).toHaveBeenCalledWith(
+        expect.any(String),
+        expect.objectContaining({
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        })
+      )
+    })
+
+    it('sends correct body in POST request', async () => {
+      const newMeasurementData: Omit<Measurement, 'id'> = {
+        patientId: 789,
+        type: 'weight',
+        value: 75,
+        unit: 'kg',
+        timestamp: '2024-01-06T10:00:00Z',
+        notes: 'Weekly weigh-in',
+        measuredBy: 'Nurse',
+      }
+
+      global.fetch = vi.fn().mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ ...newMeasurementData, id: 3 }),
+      })
+
+      await createMeasurement(newMeasurementData)
+
+      expect(fetch).toHaveBeenCalledWith(
+        expect.any(String),
+        expect.objectContaining({
+          body: JSON.stringify(newMeasurementData),
+        })
+      )
+    })
+  })
+
+  describe('Error Handling', () => {
+    it('throws error when API returns non-ok response', async () => {
+      const newMeasurementData: Omit<Measurement, 'id'> = {
+        patientId: 123,
+        type: 'glucose',
+        value: 110,
+        unit: 'mg/dL',
+        timestamp: '2024-01-05T10:00:00Z',
+        notes: 'Fasting glucose',
+        measuredBy: 'Dr. Jones',
+      }
+
+      global.fetch = vi.fn().mockResolvedValueOnce({
+        ok: false,
+        status: 500,
+      })
+
+      await expect(createMeasurement(newMeasurementData)).rejects.toThrow('Failed to create measurement')
+    })
+
+    it('throws error when API returns 400 Bad Request', async () => {
+      const newMeasurementData: Omit<Measurement, 'id'> = {
+        patientId: 123,
+        type: 'glucose',
+        value: 110,
+        unit: 'mg/dL',
+        timestamp: '2024-01-05T10:00:00Z',
+        notes: 'Fasting glucose',
+        measuredBy: 'Dr. Jones',
+      }
+
+      global.fetch = vi.fn().mockResolvedValueOnce({
+        ok: false,
+        status: 400,
+      })
+
+      await expect(createMeasurement(newMeasurementData)).rejects.toThrow('Failed to create measurement')
+    })
+
+    it('throws error when API returns 404 Not Found', async () => {
+      const newMeasurementData: Omit<Measurement, 'id'> = {
+        patientId: 999,
+        type: 'glucose',
+        value: 110,
+        unit: 'mg/dL',
+        timestamp: '2024-01-05T10:00:00Z',
+        notes: 'Fasting glucose',
+        measuredBy: 'Dr. Jones',
+      }
+
+      global.fetch = vi.fn().mockResolvedValueOnce({
+        ok: false,
+        status: 404,
+      })
+
+      await expect(createMeasurement(newMeasurementData)).rejects.toThrow('Failed to create measurement')
+    })
+
+    it('throws error when network request fails', async () => {
+      const newMeasurementData: Omit<Measurement, 'id'> = {
+        patientId: 123,
+        type: 'glucose',
+        value: 110,
+        unit: 'mg/dL',
+        timestamp: '2024-01-05T10:00:00Z',
+        notes: 'Fasting glucose',
+        measuredBy: 'Dr. Jones',
+      }
+
+      global.fetch = vi.fn().mockRejectedValueOnce(new Error('Network error'))
+
+      await expect(createMeasurement(newMeasurementData)).rejects.toThrow('Network error')
+    })
+  })
+
+  describe('API Integration', () => {
+    it('uses correct API URL from environment', async () => {
+      const newMeasurementData: Omit<Measurement, 'id'> = {
+        patientId: 123,
+        type: 'cholesterol',
+        value: 180,
+        unit: 'mg/dL',
+        timestamp: '2024-01-07T10:00:00Z',
+        notes: 'Annual checkup',
+        measuredBy: 'Dr. Smith',
+      }
+
+      global.fetch = vi.fn().mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ ...newMeasurementData, id: 4 }),
+      })
+
+      await createMeasurement(newMeasurementData)
+
+      expect(fetch).toHaveBeenCalledWith(
+        `${mockApiUrl}/measurements`,
+        expect.any(Object)
+      )
+    })
+
+    it('handles measurement with all optional fields', async () => {
+      const newMeasurementData: Omit<Measurement, 'id'> = {
+        patientId: 123,
+        type: 'blood_pressure',
+        value: 120,
+        systolic: 120,
+        diastolic: 80,
+        unit: 'mmHg',
+        timestamp: '2024-01-08T10:00:00Z',
+        notes: 'Morning reading with all fields',
+        measuredBy: 'Dr. Brown',
+      }
+
+      const createdMeasurement: Measurement = {
+        ...newMeasurementData,
+        id: 5,
+      }
+
+      global.fetch = vi.fn().mockResolvedValueOnce({
+        ok: true,
+        json: async () => createdMeasurement,
+      })
+
+      const result = await createMeasurement(newMeasurementData)
+
+      expect(result).toEqual(createdMeasurement)
+      expect(result).toHaveProperty('systolic', 120)
+      expect(result).toHaveProperty('diastolic', 80)
+    })
+
+    it('handles measurement with minimal fields', async () => {
+      const newMeasurementData: Omit<Measurement, 'id'> = {
+        patientId: 123,
+        type: 'heart_rate',
+        value: 72,
+        unit: 'bpm',
+        timestamp: '2024-01-09T10:00:00Z',
+        notes: '',
+        measuredBy: 'Nurse',
+      }
+
+      const createdMeasurement: Measurement = {
+        ...newMeasurementData,
+        id: 6,
+      }
+
+      global.fetch = vi.fn().mockResolvedValueOnce({
+        ok: true,
+        json: async () => createdMeasurement,
+      })
+
+      const result = await createMeasurement(newMeasurementData)
+
+      expect(result).toEqual(createdMeasurement)
     })
   })
 })

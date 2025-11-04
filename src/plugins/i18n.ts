@@ -14,6 +14,13 @@ export const i18n = createI18n({
         home: 'Accueil',
         patients: 'Patients',
         patient: 'Profil du patient',
+        addMeasurement: 'Ajouter une mesure',
+        addMeasurementModal: {
+          title: 'Ajouter une mesure',
+          description: 'Ajoutez une nouvelle mesure pour ce patient',
+          cancel: 'Annuler',
+          save: 'Enregistrer',
+        },
       },
       notifications: {
         title: 'Notifications',
@@ -57,6 +64,23 @@ export const i18n = createI18n({
           },
         },
         measurements: {
+          add: 'Ajouter une mesure',
+          table: {
+            caption: 'Mesures de {type}',
+          },
+          type: 'Type',
+          value: 'Valeur',
+          unit: 'Unité',
+          notes: 'Notes',
+          measuredBy: 'Mesuré par',
+          addMeasurementModal: {
+            title: 'Ajouter une mesure',
+            description: 'Ajoutez une nouvelle mesure pour ce patient',
+            cancel: 'Annuler',
+            save: 'Enregistrer',
+            success: 'Mesure ajoutée avec succès',
+            error: "Erreur lors de l'ajout de la mesure",
+          },
           types: {
             heart_rate: 'Fréquence cardiaque',
             blood_pressure: 'Pression artérielle',
@@ -77,6 +101,9 @@ export const i18n = createI18n({
           },
           empty: 'Aucune mesure disponible',
         },
+      },
+      dialog: {
+        close: 'Fermer le dialogue',
       },
       errors: {
         loadingPatients: 'Erreur lors du chargement des patients',

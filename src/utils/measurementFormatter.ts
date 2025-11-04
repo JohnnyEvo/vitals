@@ -18,7 +18,7 @@ export const formatMeasurement = ({
 }): FormattedMeasurement => {
   const formatted: FormattedMeasurement = {
     ...measurement,
-    value: measurement.value || '',
+    value: measurement.value || 0,
     timestamp: formatDate({ timestamp: measurement.timestamp, locale }),
   }
 

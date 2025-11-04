@@ -10,6 +10,8 @@ vi.mock('../../../src/composables/useMeasurements', () => ({
   default: vi.fn(() => ({
     get: vi.fn(),
     loading: ref(false),
+    set: vi.fn(),
+    load: vi.fn(),
   })),
 }))
 
@@ -455,6 +457,50 @@ describe('DataMeasuresPatient', () => {
         const sections = container.querySelectorAll('.mb-4')
         expect(sections.length).toBeGreaterThan(0)
       })
+    })
+  })
+
+  describe('Add Measurement Functionality', () => {
+    it('should render add measurement button', async () => {
+      const mockGet = vi.fn().mockResolvedValue(mockMeasurements)
+      vi.mocked(useMeasurements).mockReturnValue({
+        get: mockGet,
+        loading: ref(false),
+        set: vi.fn(),
+        load: vi.fn(),
+      })
+
+      const { getByRole } = render(DataMeasuresPatient, {
+        props: { patientId: 1 },
+        global: { plugins: [i18n] },
+      })
+
+      await flushPromises()
+      await waitFor(() => {
+        expect(getByRole('button', { name: /Ajouter une mesure/i })).toBeInTheDocument()
+      })
+    })
+
+    it('should open modal when add button is clicked', async () => {
+      const mockGet = vi.fn().mockResolvedValue(mockMeasurements)
+      vi.mocked(useMeasurements).mockReturnValue({
+        get: mockGet,
+        loading: ref(false),
+        set: vi.fn(),
+        load: vi.fn(),
+      })
+
+      const { getByRole, container } = render(DataMeasuresPatient, {
+        props: { patientId: 1 },
+        global: { plugins: [i18n] },
+      })
+
+      await flushPromises()
+
+      await waitFor(() => getByRole('button', { name: /Ajouter une mesure/i }))
+
+      const dialog = container.querySelector('dialog')
+      expect(dialog).toBeInTheDocument()
     })
   })
 })

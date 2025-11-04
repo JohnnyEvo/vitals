@@ -1,4 +1,8 @@
-import { getMeasurements, type Measurement } from '../procedures/Patients/measurements'
+import {
+  getMeasurements,
+  createMeasurement,
+  type Measurement,
+} from '../procedures/Patients/measurements'
 import { useStorageStore } from '../stores/storageStore'
 import { ref } from 'vue'
 import { useToastable } from './useToastable'
@@ -38,7 +42,21 @@ const useMeasurements = () => {
     return measurements.value
   }
 
-  return { load, get, loading }
+  const set = async (measurement: Omit<Measurement, 'id'>) => {
+    const newMeasurement = await createMeasurement(measurement)
+    add(newMeasurement)
+    return newMeasurement
+  }
+
+  const add = (measurement: Measurement) => {
+    const storageKey = `measurements-${measurement.patientId}`
+    const measurementsData = storageStore.getData<Measurement[]>(storageKey) ?? []
+    const updatedMeasurements = [...measurementsData, measurement]
+
+    storageStore.setData<Measurement[]>(storageKey, updatedMeasurements)
+  }
+
+  return { load, get, loading, set }
 }
 
 export default useMeasurements

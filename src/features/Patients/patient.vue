@@ -11,7 +11,7 @@ import Tabs from '../../components/Tabs.vue'
 
 const { t } = useI18n()
 
-const patientId = useRouteParams<number>('id', undefined)
+const patientId = useRouteParams<number>('id', undefined, { transform: Number })
 
 const { get: getPatient, loading: loadingPatient } = usePatient()
 

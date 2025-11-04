@@ -8,18 +8,24 @@ type DataTableRow = {
 export type DataTableProps = {
   headers: string[]
   rows: DataTableRow[]
+  caption: string
 }
 
 const { t } = useI18n()
-const { headers, rows } = defineProps<DataTableProps>()
+const { headers, rows, caption } = defineProps<DataTableProps>()
 </script>
 
 <template>
   <div class="overflow-x-auto">
     <table class="table table-xs table-fixed">
+      <caption class="sr-only">
+        {{
+          caption
+        }}
+      </caption>
       <thead>
         <tr>
-          <th v-for="header in headers" :key="header" class="whitespace-normal text-xs">
+          <th v-for="(header, key) in headers" :key="key" class="whitespace-normal text-xs">
             {{ t(`patients.measurements.columns.${header}`) }}
           </th>
         </tr>
