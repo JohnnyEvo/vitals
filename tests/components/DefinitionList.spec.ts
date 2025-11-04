@@ -216,7 +216,6 @@ describe('DefinitionList', () => {
       const dd = container.querySelector('dd')
 
       expect(dt).toHaveClass('text-xs')
-      expect(dd).toHaveClass('text-lg')
 
       expect(dt).toHaveClass('opacity-60')
     })

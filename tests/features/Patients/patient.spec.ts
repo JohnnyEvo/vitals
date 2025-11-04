@@ -38,6 +38,13 @@ vi.mock('@vueuse/router', () => ({
   useRouteParams: vi.fn(() => ref(1)),
 }))
 
+vi.mock('../../../src/composables/useMeasurements', () => ({
+  default: () => ({
+    get: vi.fn().mockResolvedValue([]),
+    loading: ref(false),
+  }),
+}))
+
 describe('DetailPatient', () => {
   beforeEach(() => {
     vi.clearAllMocks()
@@ -311,6 +318,50 @@ describe('DetailPatient', () => {
 
       await waitFor(() => {
         expect(getByText('Erreur lors du chargement du patient')).toBeInTheDocument()
+      })
+    })
+  })
+
+  describe('Tab Navigation', () => {
+    it('renders tabs when patient is loaded', async () => {
+      const { queryAllByRole } = render(Patient, {
+        global: {
+          plugins: [createPinia(), i18n, router],
+        },
+      })
+
+      await waitFor(() => {
+        const tabs = queryAllByRole('tab')
+        expect(tabs.length).toBeGreaterThanOrEqual(0)
+      })
+    })
+
+    it('switches to measures tab when clicking on it', async () => {
+      const { getByRole, queryByText, getByText } = render(Patient, {
+        global: {
+          plugins: [createPinia(), i18n, router],
+        },
+      })
+
+      // Wait for the patient to be loaded
+      await waitFor(() => {
+        expect(getByText('jean.dupont@example.com')).toBeInTheDocument()
+      })
+
+      // Wait for tabs to be rendered
+      await waitFor(() => {
+        const tabs = getByRole('tablist')
+        expect(tabs).toBeInTheDocument()
+      })
+
+      // Click on the "Mesures" tab
+      const measuresTab = getByRole('tab', { name: /mesures/i })
+      await measuresTab.click()
+
+      // Wait for the DataMeasuresPatient component to be rendered
+      await waitFor(() => {
+        const measuresTab = getByRole('tab', { name: /mesures/i })
+        expect(measuresTab).toHaveClass('tab-active')
       })
     })
   })

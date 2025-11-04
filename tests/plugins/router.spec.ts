@@ -30,5 +30,24 @@ describe('Router', () => {
 
     expect(router.currentRoute.value.path).toBe('/patients')
   })
+
+  it('should load patients component', async () => {
+    await router.push('/patients')
+    await router.isReady()
+
+    const route = router.currentRoute.value
+    expect(route.name).toBe('patients')
+    expect(route.matched[0].components?.default).toBeDefined()
+  })
+
+  it('should load patient detail component', async () => {
+    await router.push('/patients/1')
+    await router.isReady()
+
+    const route = router.currentRoute.value
+    expect(route.name).toBe('patient-detail')
+    expect(route.params.id).toBe('1')
+    expect(route.matched[0].components?.default).toBeDefined()
+  })
 })
 
