@@ -8,12 +8,12 @@ const routes = [
   {
     path: '/patients/:id',
     name: 'patient-detail',
-    component: () => import('../components/Patients/DetailPatient.vue'),
+    component: () => import('../features/Patients/patient.vue'),
   },
   {
     path: '/patients',
     name: 'patients',
-    component: () => import('../components/Patients/ListPatients.vue'),
+    component: () => import('../features/Patients/patients.vue'),
   },
 ]
 
