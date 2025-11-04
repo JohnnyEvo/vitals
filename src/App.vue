@@ -10,7 +10,9 @@ const { t } = useI18n()
 <template>
   <main>
     <Navigation />
-    <section class="p-6"><RouterView /></section>
+    <section class="p-6">
+      <RouterView />
+    </section>
     <Toast />
   </main>
   <footer class="p-4 text-center text-gray-500">© 2025 {{ t('app.title') }}</footer>

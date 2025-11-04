@@ -6,7 +6,7 @@ import type { Patient } from '../../src/procedures/Patients/patients'
 
 // Mock des dépendances
 vi.mock('../../src/procedures/Patients/patients', () => ({
-  default: vi.fn(),
+  getPatients: vi.fn(),
 }))
 
 vi.mock('../../src/composables/useToastable', () => ({
@@ -21,7 +21,7 @@ vi.mock('vue-i18n', () => ({
   })),
 }))
 
-import getPatientsProcedure from '../../src/procedures/Patients/patients'
+import { getPatients } from '../../src/procedures/Patients/patients'
 import { useToastable } from '../../src/composables/useToastable'
 import { useI18n } from 'vue-i18n'
 
@@ -79,7 +79,7 @@ describe('usePatients', () => {
     ;(useI18n as any).mockReturnValue({
       t: mockT,
     })
-    ;(getPatientsProcedure as any).mockResolvedValue(mockPatients)
+    ;(getPatients as any).mockResolvedValue(mockPatients)
   })
 
   afterEach(() => {
@@ -97,7 +97,7 @@ describe('usePatients', () => {
       const patients = await get()
 
       expect(patients).toEqual(mockPatients)
-      expect(getPatientsProcedure).not.toHaveBeenCalled()
+      expect(getPatients).not.toHaveBeenCalled()
     })
 
     it('should load patients if not in cache', async () => {
@@ -108,7 +108,7 @@ describe('usePatients', () => {
       const patients = await get()
 
       expect(patients).toEqual(mockPatients)
-      expect(getPatientsProcedure).toHaveBeenCalledTimes(1)
+      expect(getPatients).toHaveBeenCalledTimes(1)
       expect(loading.value).toBe(false)
     })
 
@@ -137,7 +137,7 @@ describe('usePatients', () => {
       await nextTick()
 
       expect(loading.value).toBe(false)
-      expect(getPatientsProcedure).toHaveBeenCalledTimes(1)
+      expect(getPatients).toHaveBeenCalledTimes(1)
     })
 
     it('should update storage store after loading', async () => {
@@ -154,7 +154,7 @@ describe('usePatients', () => {
       const { load, loading } = usePatients()
       const errorMessage = 'Network error'
 
-      ;(getPatientsProcedure as any).mockRejectedValueOnce(new Error(errorMessage))
+      ;(getPatients as any).mockRejectedValueOnce(new Error(errorMessage))
 
       await load()
       await nextTick()
@@ -167,7 +167,7 @@ describe('usePatients', () => {
     it('should set loading to false even if an error occurs', async () => {
       const { load, loading } = usePatients()
 
-      ;(getPatientsProcedure as any).mockRejectedValueOnce(new Error('Error'))
+      ;(getPatients as any).mockRejectedValueOnce(new Error('Error'))
 
       expect(loading.value).toBe(false)
 
@@ -205,19 +205,19 @@ describe('usePatients', () => {
 
       const firstResult = await get()
       expect(firstResult).toEqual(mockPatients)
-      expect(getPatientsProcedure).toHaveBeenCalledTimes(1)
+      expect(getPatients).toHaveBeenCalledTimes(1)
 
       const secondResult = await get()
       expect(secondResult).toEqual(mockPatients)
-      expect(getPatientsProcedure).toHaveBeenCalledTimes(1)
+      expect(getPatients).toHaveBeenCalledTimes(1)
 
       await load()
-      expect(getPatientsProcedure).toHaveBeenCalledTimes(2)
+      expect(getPatients).toHaveBeenCalledTimes(2)
       expect(storageStore.getData('patients')).toEqual(mockPatients)
     })
 
     it('should handle empty patient list', async () => {
-      ;(getPatientsProcedure as any).mockResolvedValueOnce([])
+      ;(getPatients as any).mockResolvedValueOnce([])
 
       const { get } = usePatients()
       const patients = await get()

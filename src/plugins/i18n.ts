@@ -6,12 +6,14 @@ export const i18n = createI18n({
   fallbackLocale: 'fr',
   messages: {
     fr: {
+      back: 'Retour',
       navigation: {
         label: 'Navigation principale',
         menu: 'Menu',
         menuItems: 'Éléments du menu',
         home: 'Accueil',
         patients: 'Patients',
+        patient: 'Profil du patient',
       },
       notifications: {
         title: 'Notifications',
@@ -21,6 +23,20 @@ export const i18n = createI18n({
         title: 'Vitals',
       },
       patients: {
+        detail: {
+          title: 'Détail du patient',
+          birthday: 'Date de naissance',
+          gender: 'Sexe',
+          genderMale: 'Masculin',
+          genderFemale: 'Féminin',
+          email: 'Email',
+          phone: 'Téléphone',
+          address: 'Adresse',
+          bloodType: 'Type sanguin',
+          allergies: 'Allergies',
+          medicalHistory: 'Historique médical',
+          doctor: 'Médecin',
+        },
         list: {
           title: 'Liste des patients',
           loading: 'Chargement des patients...',
@@ -31,13 +47,20 @@ export const i18n = createI18n({
           view: 'Voir',
           viewPatient: 'Voir le profil de {name}',
         },
+        show: {
+          title: 'Profil de {name}',
+          loading: 'Chargement du patient...',
+          error: 'Erreur lors du chargement du patient',
+        },
       },
       errors: {
         loadingPatients: 'Erreur lors du chargement des patients',
+        loadingPatient: 'Erreur lors du chargement du patient',
+        noData: 'Aucune donnée disponible',
         network: 'Erreur réseau : impossible de se connecter au serveur',
-        timeout: 'Délai d\'attente dépassé : le serveur a mis trop de temps à répondre',
-        apiUnavailable: 'L\'API n\'est pas disponible',
-        unknown: 'Une erreur inattendue s\'est produite',
+        timeout: "Délai d'attente dépassé : le serveur a mis trop de temps à répondre",
+        apiUnavailable: "L'API n'est pas disponible",
+        unknown: "Une erreur inattendue s'est produite",
       },
     },
   },

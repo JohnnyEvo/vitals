@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import usePatients from '../../composables/usePatients'
 import { onMounted, ref } from 'vue'
 import SummaryCardPatient from './SummaryCardPatient.vue'
+import type { Patient } from '../../procedures/Patients/patients'
+import usePatients from '../../composables/usePatients'
 
 const { t } = useI18n()
 

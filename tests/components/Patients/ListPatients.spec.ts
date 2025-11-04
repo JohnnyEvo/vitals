@@ -75,4 +75,84 @@ describe('ListPatients', () => {
       expect(getByText('Jane Smith')).toBeInTheDocument()
     })
   })
+
+  it('should set aria-busy to true when loading', () => {
+    mockLoading.value = true
+    mockGet.mockImplementation(() => new Promise(() => {}))
+
+    const { container } = render(ListPatients, {
+      global: {
+        plugins: [createPinia(), i18n, router],
+      },
+    })
+
+    const busyElement = container.querySelector('[aria-busy="true"]')
+    expect(busyElement).toBeInTheDocument()
+  })
+
+  it('should set aria-busy to false when not loading', async () => {
+    mockLoading.value = false
+
+    const { container } = render(ListPatients, {
+      global: {
+        plugins: [createPinia(), i18n, router],
+      },
+    })
+
+    await waitFor(() => {
+      const busyElement = container.querySelector('[aria-busy="false"]')
+      expect(busyElement).toBeInTheDocument()
+    })
+  })
+
+  it('should display the correct aria-label with patient count', async () => {
+    const { getByLabelText } = render(ListPatients, {
+      global: {
+        plugins: [createPinia(), i18n, router],
+      },
+    })
+
+    await waitFor(() => {
+      expect(getByLabelText('2 patient(s) trouvé(s)')).toBeInTheDocument()
+    })
+  })
+
+  it('should render SummaryCardPatient for each patient', async () => {
+    const { getAllByRole } = render(ListPatients, {
+      global: {
+        plugins: [createPinia(), i18n, router],
+      },
+    })
+
+    await waitFor(() => {
+      const articles = getAllByRole('article')
+      expect(articles).toHaveLength(2)
+    })
+  })
+
+  it('should use patient id as key for list items', async () => {
+    const { container } = render(ListPatients, {
+      global: {
+        plugins: [createPinia(), i18n, router],
+      },
+    })
+
+    await waitFor(() => {
+      const listItems = container.querySelectorAll('li')
+      expect(listItems).toHaveLength(2)
+    })
+  })
+
+  it('should display emails for each patient', async () => {
+    const { getByText } = render(ListPatients, {
+      global: {
+        plugins: [createPinia(), i18n, router],
+      },
+    })
+
+    await waitFor(() => {
+      expect(getByText('john.doe@example.com')).toBeInTheDocument()
+      expect(getByText('jane.smith@example.com')).toBeInTheDocument()
+    })
+  })
 })

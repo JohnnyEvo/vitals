@@ -1,4 +1,4 @@
-import getPatientsProcedure, { type Patient } from '../procedures/Patients/patients'
+import { getPatients, type Patient } from '../procedures/Patients/patients'
 import { useStorageStore } from '../stores/storageStore'
 import { ref } from 'vue'
 import { useToastable } from './useToastable'
@@ -15,7 +15,7 @@ const usePatients = () => {
   const load = async () => {
     loading.value = true
     try {
-      const patientsData = await getPatientsProcedure()
+      const patientsData = await getPatients()
       storageStore.setData<Patient[]>('patients', patientsData)
       patients.value = patientsData
     } catch (error) {

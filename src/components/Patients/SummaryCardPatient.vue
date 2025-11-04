@@ -5,7 +5,7 @@ import type { Patient } from '../../procedures/Patients/patients'
 
 const { t } = useI18n()
 
-const props = defineProps<{
+defineProps<{
   patient: Patient
 }>()
 </script>
@@ -19,7 +19,7 @@ const props = defineProps<{
       <p>{{ patient.email }}</p>
       <div class="justify-end card-actions">
         <RouterLink
-          :to="`/patients/${patient.id}`"
+          :to="{ name: 'patient-detail', params: { id: patient.id } }"
           class="btn btn-primary"
           :aria-label="
             t('patients.summary.viewPatient', { name: `${patient.firstName} ${patient.lastName}` })
