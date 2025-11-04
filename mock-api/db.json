@@ -258,38 +258,106 @@
             "measuredBy": "Dr. Martin",
             "timestamp": "2024-11-03T15:00:00.000Z",
             "id": 16
-        }
-    ],
-    "appointments": [
+        },
         {
-            "id": 1,
+            "id": 17,
             "patientId": 1,
-            "doctorName": "Dr. Martin",
-            "date": "2024-11-10T14:00:00.000Z",
-            "duration": 30,
-            "reason": "Contrôle tension artérielle",
-            "status": "scheduled",
-            "notes": ""
+            "type": "heart_rate",
+            "value": 72,
+            "unit": "bpm",
+            "notes": "Rythme régulier",
+            "measuredBy": "Infirmière Claire",
+            "timestamp": "2024-11-03T09:00:00.000Z"
         },
         {
-            "id": 2,
+            "id": 18,
+            "patientId": 1,
+            "type": "temperature",
+            "value": 36.8,
+            "unit": "°C",
+            "notes": "",
+            "measuredBy": "Infirmière Claire",
+            "timestamp": "2024-11-02T14:30:00.000Z"
+        },
+        {
+            "id": 19,
             "patientId": 2,
-            "doctorName": "Dr. Bernard",
-            "date": "2024-11-08T10:30:00.000Z",
-            "duration": 45,
-            "reason": "Suivi asthme",
-            "status": "scheduled",
-            "notes": ""
+            "type": "heart_rate",
+            "value": 68,
+            "unit": "bpm",
+            "notes": "Excellent état cardiovasculaire",
+            "measuredBy": "Dr. Bernard",
+            "timestamp": "2024-11-01T10:15:00.000Z"
         },
         {
-            "id": 3,
+            "id": 20,
+            "patientId": 2,
+            "type": "oxygen_saturation",
+            "value": 98,
+            "unit": "%",
+            "notes": "Saturation normale",
+            "measuredBy": "Infirmière Sophie",
+            "timestamp": "2024-11-01T10:15:00.000Z"
+        },
+        {
+            "id": 21,
+            "patientId": 3,
+            "type": "temperature",
+            "value": 37.1,
+            "unit": "°C",
+            "notes": "",
+            "measuredBy": "Infirmière Claire",
+            "timestamp": "2024-10-25T16:00:00.000Z"
+        },
+        {
+            "id": 22,
+            "patientId": 3,
+            "type": "heart_rate",
+            "value": 75,
+            "unit": "bpm",
+            "notes": "",
+            "measuredBy": "Dr. Martin",
+            "timestamp": "2024-10-25T16:00:00.000Z"
+        },
+        {
+            "id": 23,
             "patientId": 4,
-            "doctorName": "Dr. Bernard",
-            "date": "2024-11-06T09:00:00.000Z",
-            "duration": 60,
-            "reason": "Bilan cholestérol",
-            "status": "scheduled",
-            "notes": "Apporter résultats analyse sang"
+            "type": "weight",
+            "value": 72.3,
+            "unit": "kg",
+            "notes": "Perte de poids, bon progrès",
+            "measuredBy": "Infirmière Sophie",
+            "timestamp": "2024-10-30T09:45:00.000Z"
+        },
+        {
+            "id": 24,
+            "patientId": 4,
+            "type": "glucose",
+            "value": 108,
+            "unit": "mg/dL",
+            "notes": "À jeun",
+            "measuredBy": "Dr. Bernard",
+            "timestamp": "2024-10-30T09:40:00.000Z"
+        },
+        {
+            "id": 25,
+            "patientId": 5,
+            "type": "heart_rate",
+            "value": 70,
+            "unit": "bpm",
+            "notes": "",
+            "measuredBy": "Dr. Martin",
+            "timestamp": "2024-10-22T15:30:00.000Z"
+        },
+        {
+            "id": 26,
+            "patientId": 5,
+            "type": "temperature",
+            "value": 36.9,
+            "unit": "°C",
+            "notes": "",
+            "measuredBy": "Infirmière Claire",
+            "timestamp": "2024-10-22T15:30:00.000Z"
         }
     ]
 }
