@@ -94,8 +94,10 @@ Consultez le dossier `docs/` pour la documentation complète :
 
 - **[Index de la documentation](docs/README.md)** - Vue d'ensemble de toute la documentation
 - **[Guide de Développement](docs/DEVELOPMENT.md)** - Workflow, standards et bonnes pratiques
-- **[Guide de Test](docs/TESTING.md)** - Tests avec Vitest et Testing Library
+- **[Guide de Test](docs/TESTING.md)** - Tests avec Vitest et Testing Library (98.82% couverture)
 - **[CI/CD Pipeline](docs/CI_CD.md)** - Pipeline GitLab pour automatisation des builds et déploiements
+- **[Déploiement Mobile](docs/MOBILE_DEPLOYMENT.md)** - Checklist complète pour publier sur les stores
+- **[Configuration Capacitor](docs/CAPACITOR_CONFIG.md)** - Guide de configuration Android/iOS
 - **[API Mock](docs/API.md)** - Documentation de l'API de développement (json-server)
 
 ## 📁 Structure du projet
@@ -148,7 +150,9 @@ vitals/
 - **ESLint** (v9.39.0) - Linter JavaScript/TypeScript
 - **Prettier** (v3.6.2) - Formatage automatique du code
 
-## 📱 Build Mobile
+## 📱 Déploiement Mobile
+
+### Build pour le Développement
 
 ```bash
 # Synchroniser avec les plateformes natives
@@ -157,6 +161,18 @@ npx cap sync
 # Ouvrir dans Android Studio
 npx cap open android
 
-# Ouvrir dans Xcode
+# Ouvrir dans Xcode (macOS uniquement)
 npx cap open ios
 ```
+
+### Guides de Publication
+
+Le projet dispose d'une documentation complète pour publier l'application sur les stores :
+
+- 📋 **[Checklist de Déploiement Mobile](docs/MOBILE_DEPLOYMENT.md)** - Guide complet en 7 phases pour publier sur Google Play et App Store (préparation des assets, configuration technique, conformité, tests, soumission)
+
+- ⚙️ **[Configuration Capacitor](docs/CAPACITOR_CONFIG.md)** - Configuration détaillée d'Android et iOS (permissions, build, plugins, débogage)
+
+- 🚫 **[Simulation de Rejet App Store](docs/APP_STORE_REJECTION.md)** - Scénarios réels de rejets avec solutions (permissions, métadonnées, conformité médicale)
+
+**Délai estimé** : 3-5 semaines de la préparation à la publication

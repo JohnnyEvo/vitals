@@ -58,6 +58,38 @@ Documentation détaillée des endpoints pour l'application Vitals :
 - Rendez-vous
 - Exemples de requêtes et validation
 
+### [Configuration Capacitor](CAPACITOR_CONFIG.md)
+
+Guide complet de configuration Capacitor pour les plateformes mobiles :
+
+- Configuration Android (manifeste, permissions, build)
+- Configuration iOS (Info.plist, certificates, provisioning)
+- Plugins recommandés et leur utilisation
+- Workflow de développement et débogage
+- Mise à jour et maintenance
+
+### [Déploiement Mobile](MOBILE_DEPLOYMENT.md)
+
+Checklist complète pour publier Vitals sur les stores :
+
+- **Phase 1** : Préparation des assets (icônes, captures d'écran)
+- **Phase 2** : Informations sur les stores (descriptions, mots-clés)
+- **Phase 3** : Configuration technique (signature, build)
+- **Phase 4** : Conformité et légal (privacy policy, RGPD, médical)
+- **Phase 5** : Tests finaux (fonctionnels, performance, accessibilité)
+- **Phase 6** : Soumission (Google Play, App Store)
+- **Phase 7** : Post-publication (monitoring, support, mises à jour)
+
+### [Simulation de Rejet App Store](APP_STORE_REJECTION.md)
+
+Scénarios réalistes de rejets avec solutions détaillées :
+
+- **Scénario 1** : Permissions non justifiées
+- **Scénario 2** : Métadonnées incomplètes
+- **Scénario 3** : Contenu médical non conforme
+- Statistiques de rejet et conseils pour les éviter
+- Checklist anti-rejet complète
+
 ## 🔗 Liens utiles
 
 ### Frameworks et outils
