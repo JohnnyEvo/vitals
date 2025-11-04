@@ -59,5 +59,6 @@ const patientData = computed<DataItem[]>(() => [
 </script>
 
 <template>
+  <h2 class="text-lg font-bold mb-4">{{ t('patients.show.tabs.information') }}</h2>
   <DefinitionList :data="patientData" />
 </template>

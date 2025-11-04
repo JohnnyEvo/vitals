@@ -56,6 +56,27 @@ export const i18n = createI18n({
             measures: 'Mesures',
           },
         },
+        measurements: {
+          types: {
+            heart_rate: 'Fréquence cardiaque',
+            blood_pressure: 'Pression artérielle',
+            temperature: 'Température',
+            weight: 'Poids',
+            height: 'Taille',
+            oxygen_saturation: 'Saturation en oxygène',
+            blood_glucose: 'Glycémie',
+            glucose: 'Glycémie',
+            cholesterol: 'Cholestérol',
+          },
+          columns: {
+            timestamp: 'Date et heure',
+            value: 'Valeur',
+            unit: 'Unité',
+            notes: 'Notes',
+            measuredBy: 'Mesuré par',
+          },
+          empty: 'Aucune mesure disponible',
+        },
       },
       errors: {
         loadingPatients: 'Erreur lors du chargement des patients',
